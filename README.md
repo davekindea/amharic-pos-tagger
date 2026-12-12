@@ -78,6 +78,9 @@ python -m src.tagger
 
 # Optional Tkinter GUI
 python -m src.tagger --gui
+
+# Streamlit Web Demo App (shows project aim, live tagger, Viterbi trace, evaluation & GPAC)
+streamlit run app.py
 ```
 
 ## Deliverable 10 — Live Presentation Demo
