@@ -172,7 +172,7 @@ def main() -> None:
                         "Emission P(w | tag)": f"{model.B[ti, wi]:.6e}",
                     }
                 )
-            st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
             st.success(
                 f"Decoded {len(tokens)} tokens ({sum(is_unk)} `<UNK>`) | "
                 f"Log-space Viterbi path score $\\log P(W, \\hat{{T}}) = {log_prob:.4f}$"
@@ -246,11 +246,11 @@ def main() -> None:
             vc1, vc2 = st.columns(2)
             with vc1:
                 st.markdown("**Viterbi Log-Score Matrix $V_i(t)$ (focus tags)**")
-                st.dataframe(v_df, use_container_width=True)
+                st.dataframe(v_df, width="stretch")
             with vc2:
                 st.markdown("**Backpointer Matrix $bp_i(t)$ (maximising $t'$)**")
                 if not bp_df.empty:
-                    st.dataframe(bp_df, use_container_width=True)
+                    st.dataframe(bp_df, width="stretch")
 
             # Backtrack steps
             bt_steps = [f"Termination: $t_{len(trace_tokens)}^* = \\text{{{trace.predicted_tags[-1]}}}$"]
@@ -270,13 +270,13 @@ def main() -> None:
         sc1, sc2 = st.columns(2)
         with sc1:
             st.markdown("**Article-Level 80 / 10 / 10 Split (`seed = 42`)**")
-            st.dataframe(load_csv("outputs/subset_summary.csv"), use_container_width=True, hide_index=True)
+            st.dataframe(load_csv("outputs/subset_summary.csv"), width="stretch", hide_index=True)
             st.markdown("**Logged Preprocessing Decisions & Counts**")
-            st.dataframe(load_csv("outputs/preprocessing_decisions.csv"), use_container_width=True, hide_index=True)
+            st.dataframe(load_csv("outputs/preprocessing_decisions.csv"), width="stretch", hide_index=True)
         with sc2:
             st.markdown("**Validation Grid Search ($k \\in \\{1, 2\\}$, $\\alpha \\in \\{1, 0.1, 0.01, 0.001\\}$)**")
             tuning_df = load_csv("outputs/validation_tuning.csv")
-            st.dataframe(tuning_df, use_container_width=True, hide_index=True)
+            st.dataframe(tuning_df, width="stretch", hide_index=True)
             chart_df = tuning_df.pivot(index="alpha", columns="unk_k", values="val_accuracy_pct")
             chart_df.columns = [f"k={c}" for c in chart_df.columns]
             st.line_chart(chart_df)
@@ -285,11 +285,11 @@ def main() -> None:
         pc1, pc2 = st.columns([1, 1.3])
         with pc1:
             st.markdown("**Initial Probabilities $\\pi(t)$ & Top Emitted Words $B(t, w)$**")
-            st.dataframe(load_csv("outputs/pi_table.csv").head(15), use_container_width=True, hide_index=True)
-            st.dataframe(load_csv("outputs/emission_top_words.csv").head(15), use_container_width=True, hide_index=True)
+            st.dataframe(load_csv("outputs/pi_table.csv").head(15), width="stretch", hide_index=True)
+            st.dataframe(load_csv("outputs/emission_top_words.csv").head(15), width="stretch", hide_index=True)
         with pc2:
             st.markdown("**Transition Probability Matrix $A(t' \\to t)$ Heatmap**")
-            st.image(str(OUTPUTS_DIR / "transition_heatmap.png"), use_container_width=True)
+            st.image(str(OUTPUTS_DIR / "transition_heatmap.png"), width="stretch")
 
     # ------------------------------------------------------------------
     # TAB 4: WIC Test Evaluation & MFT Baseline (Task 5)
@@ -297,17 +297,17 @@ def main() -> None:
     with tabs[3]:
         st.subheader("WIC Test Set Evaluation & Most-Frequent-Tag Baseline (Task 5)")
         base_df = load_csv("outputs/baseline_comparison.csv")
-        st.dataframe(base_df, use_container_width=True, hide_index=True)
+        st.dataframe(base_df, width="stretch", hide_index=True)
 
         ec1, ec2 = st.columns([1, 1.2])
         with ec1:
             st.markdown("**Top 5 Most Frequent Confusions**")
-            st.dataframe(load_csv("outputs/wic_top5_confusions.csv"), use_container_width=True, hide_index=True)
+            st.dataframe(load_csv("outputs/wic_top5_confusions.csv"), width="stretch", hide_index=True)
             st.markdown("**Per-Tag Precision, Recall & F1 (31 WIC Tags)**")
-            st.dataframe(load_csv("outputs/wic_per_tag_metrics.csv"), use_container_width=True, hide_index=True)
+            st.dataframe(load_csv("outputs/wic_per_tag_metrics.csv"), width="stretch", hide_index=True)
         with ec2:
             st.markdown("**Row-Normalised Confusion Matrix**")
-            st.image(str(OUTPUTS_DIR / "wic_confusion_matrix.png"), use_container_width=True)
+            st.image(str(OUTPUTS_DIR / "wic_confusion_matrix.png"), width="stretch")
 
     # ------------------------------------------------------------------
     # TAB 5: GPAC Application, Manual Eval & Error Analysis (Tasks 6 & 7)
@@ -327,7 +327,7 @@ def main() -> None:
                     for k, v in gpac_app["domain_oov_breakdown"].items()
                 ]
             )
-            st.dataframe(dom_df, use_container_width=True, hide_index=True)
+            st.dataframe(dom_df, width="stretch", hide_index=True)
         with gc2:
             st.markdown("**B. Manual Evaluation (25 Annotated GPAC Sentences)**")
             st.write(
@@ -339,7 +339,7 @@ def main() -> None:
             )
             auto_preview = load_csv("outputs/gpac_auto_tagged.tsv", sep="\t").head(40)
             st.markdown("**Sample Auto-Tagged GPAC Output (`outputs/gpac_auto_tagged.tsv`)**")
-            st.dataframe(auto_preview, use_container_width=True, hide_index=True, height=220)
+            st.dataframe(auto_preview, width="stretch", hide_index=True, height=220)
 
         st.divider()
         st.subheader("Error Analysis Explorer (Task 7)")
@@ -357,7 +357,7 @@ def main() -> None:
             list(cause_map.keys()),
             format_func=lambda k: cause_map[k],
         )
-        st.dataframe(pd.DataFrame(err_data[chosen_key]), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(err_data[chosen_key]), width="stretch", hide_index=True)
 
         st.markdown(
             """
