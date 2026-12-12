@@ -61,13 +61,25 @@ author: davekindea
 
 ---
 
-## 6. GPAC Out-of-Domain & Error Analysis
+## 6. Per-Tag Performance & Top-5 Confusions (WIC Test)
+- **Best tags (F1)**: `PUNC` (`1.0000`), `PREP` (`0.9051`), `N` (`0.8800`), `V` (`0.8444`), `NUMOR` (`0.8400`)
+- **Worst tags (F1)**: `VPC` (`0.1417`), `UNC` (`0.1667`), `NUMPC`/`PRONPC`/`NUMC` (`0.0000` — sparse support)
+- **Top-5 Confusions**:
+  1. `N → NP` (`378`, `5.01%`)
+  2. `VP → NP` (`237`, `15.46%`)
+  3. `NP → N` (`234`, `6.72%`)
+  4. `NP → VP` (`205`, `5.89%`)
+  5. `VP → N` (`156`, `10.18%`)
+
+---
+
+## 7. GPAC Out-of-Domain & Error Analysis
 - **Application (600 sents / 10,046 tokens)**: **41.51% OOV** (`?`, `(`, `)`, homophones `ዓ/አ`, `ሠ/ሰ`)
 - **Manual Eval (25 sents / 324 tokens)**: **70.68% Acc** (`92.50%` known, `35.48%` UNK); Macro F1 = `54.73%` (21 observed) / `37.07%` (all 31)
 - **Key Fixes**: homophone & `፡፡→።` normalisation, `<UNK_PUNC>` / affix-aware `<UNK>` classes, 2nd-order HMM or CRF/BiLSTM-CRF
 
 ---
 
-## 7. Live Demo
+## 8. Live Demo
 - **CLI / Presentation**: `python presentation_demo.py --interactive`
 - **Streamlit Web App**: `streamlit run app.py` (`http://localhost:8501`)
