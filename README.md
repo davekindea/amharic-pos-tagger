@@ -80,6 +80,16 @@ python -m src.tagger
 python -m src.tagger --gui
 ```
 
+## Deliverable 10 — Live Presentation Demo
+
+Run the worked Viterbi hand-trace walkthrough, float64 underflow comparison, and live POS tagger demo together:
+
+```powershell
+python presentation_demo.py
+# Or with live audience input prompt at the end:
+python presentation_demo.py --interactive
+```
+
 ## Key Results Summary
 
 | Benchmark / System | Overall Acc | Known Acc | Unknown Acc | Macro F1 | Weighted F1 |
