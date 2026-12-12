@@ -1,0 +1,12 @@
+Rule,Action,Count
+"Structural markup skipped (<doc>, <title>, </title>, <dateline>)",Used <doc> and <title>/</title> for boundaries; skipped markup lines,4260
+Missing POS tag on '።\t::' (2-column line),Fixed by assigning POS tag PUNC,1
+"Stray numeric article-footer 2-column lines (e.g. '1\t1', '75\t75')",Dropped (non-token HTML/page artifacts with no POS tag),15
+"Empty word token lines ('\tPUNC\t', '\tV\t', '\tVN\t')",Dropped,31
+Unsegmented full-sentence lines mistagged as single PUNC,Dropped (lack word-level gold POS tags),8
+Corrupted PUNC lines merging Ethiopic text and punctuation,"Replaced trailing '።' with ('።', 'PUNC') where sentence-final; dropped corrupted prefix/token",47
+"Sentence-ending '።' mistagged as V, CONJ, or NUMC",Fixed POS tag to PUNC,5
+"Trailing Amharic punctuation (።, ፣, ፤) glued to non-PUNC token","Split into (word, original_tag) + (punct, PUNC)",21
+"WIC multi-word expression tokens (internal space, e.g. 'ኪሎ ሜትር\tN')",Kept intact to preserve original word-tag alignment,5417
+Punctuation tokens (PUNC),Kept all PUNC tokens as boundary and syntactic cues,13762
+Amharic Unicode homophone normalisation,None applied (preserved exact WIC surface orthography),0

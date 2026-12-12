@@ -1,0 +1,760 @@
+{
+  "1_ambiguous_known_words": [
+    {
+      "source": "WIC_test",
+      "sentence_id": 1,
+      "word": "ያለበት",
+      "position": 4,
+      "gold": "VP",
+      "pred": "VREL",
+      "is_unk": false,
+      "prev": "መሟገት/VN->N",
+      "next": "ህዝቡ/N",
+      "train_tag_counts": {
+        "VREL": 7,
+        "VP": 3
+      },
+      "sentence": "ለመብቱ መከበር በዋናነት መሟገት ያለበት ህዝቡ መሆኑን ፍትህ ሚኒስትሩ ገለጹ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 2,
+      "word": "የበላይነት",
+      "position": 4,
+      "gold": "NP",
+      "pred": "N",
+      "is_unk": false,
+      "prev": "የህግ/NP->NP",
+      "next": "ሙሉ በሙሉ/ADV",
+      "train_tag_counts": {
+        "NP": 6,
+        "N": 1
+      },
+      "sentence": "የዜጎች መብቶች እንዲከበርና የህግ የበላይነት ሙሉ በሙሉ እንዲረጋገጥ በግንባር ቀደምትነት መሟገት ያለበት የመብቱ ባለቤት የሆነው ህዝብ ነው ሲሉ የፍትህ ሚኒስትሩ አስታወቁ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 2,
+      "word": "ቀደምትነት",
+      "position": 8,
+      "gold": "N",
+      "pred": "ADJ",
+      "is_unk": false,
+      "prev": "በግንባር/NP->N",
+      "next": "መሟገት/VN",
+      "train_tag_counts": {
+        "N": 1,
+        "ADJ": 1
+      },
+      "sentence": "የዜጎች መብቶች እንዲከበርና የህግ የበላይነት ሙሉ በሙሉ እንዲረጋገጥ በግንባር ቀደምትነት መሟገት ያለበት የመብቱ ባለቤት የሆነው ህዝብ ነው ሲሉ የፍትህ ሚኒስትሩ አስታወቁ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 2,
+      "word": "ያለበት",
+      "position": 10,
+      "gold": "VP",
+      "pred": "VREL",
+      "is_unk": false,
+      "prev": "መሟገት/VN->N",
+      "next": "የመብቱ/NP",
+      "train_tag_counts": {
+        "VREL": 7,
+        "VP": 3
+      },
+      "sentence": "የዜጎች መብቶች እንዲከበርና የህግ የበላይነት ሙሉ በሙሉ እንዲረጋገጥ በግንባር ቀደምትነት መሟገት ያለበት የመብቱ ባለቤት የሆነው ህዝብ ነው ሲሉ የፍትህ ሚኒስትሩ አስታወቁ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 2,
+      "word": "ሲሉ",
+      "position": 16,
+      "gold": "NP",
+      "pred": "VP",
+      "is_unk": false,
+      "prev": "ነው/AUX->AUX",
+      "next": "የፍትህ/NP",
+      "train_tag_counts": {
+        "VP": 24,
+        "V": 2,
+        "N": 1,
+        "VC": 1
+      },
+      "sentence": "የዜጎች መብቶች እንዲከበርና የህግ የበላይነት ሙሉ በሙሉ እንዲረጋገጥ በግንባር ቀደምትነት መሟገት ያለበት የመብቱ ባለቤት የሆነው ህዝብ ነው ሲሉ የፍትህ ሚኒስትሩ አስታወቁ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 3,
+      "word": "አስተማማኝ",
+      "position": 7,
+      "gold": "VP",
+      "pred": "ADJ",
+      "is_unk": false,
+      "prev": "እንደገለጹት/VP->VP",
+      "next": "የሆነ/VP",
+      "train_tag_counts": {
+        "ADJ": 3,
+        "N": 2
+      },
+      "sentence": "የፍትህ ሚኒስትር አቶ ሃርቃ ሀሮየ ሰሞኑን እንደገለጹት አስተማማኝ የሆነ ዴሞክራሲያዊ ስራት እንዲመሰረትና የዜጎች መብቶች እንዲከብሩ በመንግስትና በፍትህ ስራቱ በኩል ፈርጀ ብዙ ተግባራት መከናወን ያለባቸው ቢሆንም ጥረቱ ውጤታማ ሊሆን የሚችለው ህዝቡ መብቱን ሲያውቅና ለመብቱም ተሟጋች ሲሆን ነው ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 3,
+      "word": "የሆነ",
+      "position": 8,
+      "gold": "VP",
+      "pred": "VREL",
+      "is_unk": false,
+      "prev": "አስተማማኝ/VP->ADJ",
+      "next": "ዴሞክራሲያዊ/ADJ",
+      "train_tag_counts": {
+        "VREL": 24,
+        "VP": 9,
+        "AUX": 1
+      },
+      "sentence": "የፍትህ ሚኒስትር አቶ ሃርቃ ሀሮየ ሰሞኑን እንደገለጹት አስተማማኝ የሆነ ዴሞክራሲያዊ ስራት እንዲመሰረትና የዜጎች መብቶች እንዲከብሩ በመንግስትና በፍትህ ስራቱ በኩል ፈርጀ ብዙ ተግባራት መከናወን ያለባቸው ቢሆንም ጥረቱ ውጤታማ ሊሆን የሚችለው ህዝቡ መብቱን ሲያውቅና ለመብቱም ተሟጋች ሲሆን ነው ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 3,
+      "word": "ያለባቸው",
+      "position": 22,
+      "gold": "VP",
+      "pred": "VREL",
+      "is_unk": false,
+      "prev": "መከናወን/VN->VN",
+      "next": "ቢሆንም/CONJ",
+      "train_tag_counts": {
+        "VREL": 4,
+        "VP": 1
+      },
+      "sentence": "የፍትህ ሚኒስትር አቶ ሃርቃ ሀሮየ ሰሞኑን እንደገለጹት አስተማማኝ የሆነ ዴሞክራሲያዊ ስራት እንዲመሰረትና የዜጎች መብቶች እንዲከብሩ በመንግስትና በፍትህ ስራቱ በኩል ፈርጀ ብዙ ተግባራት መከናወን ያለባቸው ቢሆንም ጥረቱ ውጤታማ ሊሆን የሚችለው ህዝቡ መብቱን ሲያውቅና ለመብቱም ተሟጋች ሲሆን ነው ።"
+    }
+  ],
+  "2_unknown_morphological_words": [
+    {
+      "source": "WIC_test",
+      "sentence_id": 1,
+      "word": "መሟገት",
+      "position": 3,
+      "gold": "VN",
+      "pred": "N",
+      "is_unk": true,
+      "prev": "በዋናነት/NP->NP",
+      "next": "ያለበት/VP",
+      "train_tag_counts": {},
+      "sentence": "ለመብቱ መከበር በዋናነት መሟገት ያለበት ህዝቡ መሆኑን ፍትህ ሚኒስትሩ ገለጹ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 2,
+      "word": "እንዲከበርና",
+      "position": 2,
+      "gold": "VPC",
+      "pred": "VP",
+      "is_unk": true,
+      "prev": "መብቶች/N->N",
+      "next": "የህግ/NP",
+      "train_tag_counts": {},
+      "sentence": "የዜጎች መብቶች እንዲከበርና የህግ የበላይነት ሙሉ በሙሉ እንዲረጋገጥ በግንባር ቀደምትነት መሟገት ያለበት የመብቱ ባለቤት የሆነው ህዝብ ነው ሲሉ የፍትህ ሚኒስትሩ አስታወቁ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 2,
+      "word": "እንዲረጋገጥ",
+      "position": 6,
+      "gold": "VP",
+      "pred": "NP",
+      "is_unk": true,
+      "prev": "ሙሉ በሙሉ/ADV->ADV",
+      "next": "በግንባር/NP",
+      "train_tag_counts": {},
+      "sentence": "የዜጎች መብቶች እንዲከበርና የህግ የበላይነት ሙሉ በሙሉ እንዲረጋገጥ በግንባር ቀደምትነት መሟገት ያለበት የመብቱ ባለቤት የሆነው ህዝብ ነው ሲሉ የፍትህ ሚኒስትሩ አስታወቁ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 2,
+      "word": "በግንባር",
+      "position": 7,
+      "gold": "NP",
+      "pred": "N",
+      "is_unk": true,
+      "prev": "እንዲረጋገጥ/VP->NP",
+      "next": "ቀደምትነት/N",
+      "train_tag_counts": {
+        "NP": 1
+      },
+      "sentence": "የዜጎች መብቶች እንዲከበርና የህግ የበላይነት ሙሉ በሙሉ እንዲረጋገጥ በግንባር ቀደምትነት መሟገት ያለበት የመብቱ ባለቤት የሆነው ህዝብ ነው ሲሉ የፍትህ ሚኒስትሩ አስታወቁ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 2,
+      "word": "መሟገት",
+      "position": 9,
+      "gold": "VN",
+      "pred": "N",
+      "is_unk": true,
+      "prev": "ቀደምትነት/N->ADJ",
+      "next": "ያለበት/VP",
+      "train_tag_counts": {},
+      "sentence": "የዜጎች መብቶች እንዲከበርና የህግ የበላይነት ሙሉ በሙሉ እንዲረጋገጥ በግንባር ቀደምትነት መሟገት ያለበት የመብቱ ባለቤት የሆነው ህዝብ ነው ሲሉ የፍትህ ሚኒስትሩ አስታወቁ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 3,
+      "word": "እንዲመሰረትና",
+      "position": 11,
+      "gold": "VPC",
+      "pred": "VP",
+      "is_unk": true,
+      "prev": "ስራት/N->N",
+      "next": "የዜጎች/NP",
+      "train_tag_counts": {},
+      "sentence": "የፍትህ ሚኒስትር አቶ ሃርቃ ሀሮየ ሰሞኑን እንደገለጹት አስተማማኝ የሆነ ዴሞክራሲያዊ ስራት እንዲመሰረትና የዜጎች መብቶች እንዲከብሩ በመንግስትና በፍትህ ስራቱ በኩል ፈርጀ ብዙ ተግባራት መከናወን ያለባቸው ቢሆንም ጥረቱ ውጤታማ ሊሆን የሚችለው ህዝቡ መብቱን ሲያውቅና ለመብቱም ተሟጋች ሲሆን ነው ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 3,
+      "word": "እንዲከብሩ",
+      "position": 14,
+      "gold": "VP",
+      "pred": "N",
+      "is_unk": true,
+      "prev": "መብቶች/N->N",
+      "next": "በመንግስትና/NPC",
+      "train_tag_counts": {},
+      "sentence": "የፍትህ ሚኒስትር አቶ ሃርቃ ሀሮየ ሰሞኑን እንደገለጹት አስተማማኝ የሆነ ዴሞክራሲያዊ ስራት እንዲመሰረትና የዜጎች መብቶች እንዲከብሩ በመንግስትና በፍትህ ስራቱ በኩል ፈርጀ ብዙ ተግባራት መከናወን ያለባቸው ቢሆንም ጥረቱ ውጤታማ ሊሆን የሚችለው ህዝቡ መብቱን ሲያውቅና ለመብቱም ተሟጋች ሲሆን ነው ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 3,
+      "word": "ፈርጀ ብዙ",
+      "position": 19,
+      "gold": "N",
+      "pred": "VP",
+      "is_unk": true,
+      "prev": "በኩል/PREP->PREP",
+      "next": "ተግባራት/N",
+      "train_tag_counts": {},
+      "sentence": "የፍትህ ሚኒስትር አቶ ሃርቃ ሀሮየ ሰሞኑን እንደገለጹት አስተማማኝ የሆነ ዴሞክራሲያዊ ስራት እንዲመሰረትና የዜጎች መብቶች እንዲከብሩ በመንግስትና በፍትህ ስራቱ በኩል ፈርጀ ብዙ ተግባራት መከናወን ያለባቸው ቢሆንም ጥረቱ ውጤታማ ሊሆን የሚችለው ህዝቡ መብቱን ሲያውቅና ለመብቱም ተሟጋች ሲሆን ነው ።"
+    }
+  ],
+  "3_domain_shift_gpac": [
+    {
+      "source": "GPAC_blog_sports",
+      "eval_id": 1,
+      "word": "ወዳጄ",
+      "position": 0,
+      "gold": "N",
+      "pred": "NP",
+      "is_unk": true,
+      "sentence": "ወዳጄ የአገሩን ስም በአሸናፊነት የማስጠራት ከፍተኛ ጉጉት ፣ አገሬ እንዳትሸነፍ የሚል ከፍተኛ ስጋት እንዳደረበት ይሰማኛል ።"
+    },
+    {
+      "source": "GPAC_blog_sports",
+      "eval_id": 1,
+      "word": "የአገሩን",
+      "position": 1,
+      "gold": "NP",
+      "pred": "N",
+      "is_unk": true,
+      "sentence": "ወዳጄ የአገሩን ስም በአሸናፊነት የማስጠራት ከፍተኛ ጉጉት ፣ አገሬ እንዳትሸነፍ የሚል ከፍተኛ ስጋት እንዳደረበት ይሰማኛል ።"
+    },
+    {
+      "source": "GPAC_blog_sports",
+      "eval_id": 1,
+      "word": "የማስጠራት",
+      "position": 4,
+      "gold": "NP",
+      "pred": "N",
+      "is_unk": true,
+      "sentence": "ወዳጄ የአገሩን ስም በአሸናፊነት የማስጠራት ከፍተኛ ጉጉት ፣ አገሬ እንዳትሸነፍ የሚል ከፍተኛ ስጋት እንዳደረበት ይሰማኛል ።"
+    },
+    {
+      "source": "GPAC_blog_sports",
+      "eval_id": 1,
+      "word": "አገሬ",
+      "position": 8,
+      "gold": "N",
+      "pred": "NP",
+      "is_unk": true,
+      "sentence": "ወዳጄ የአገሩን ስም በአሸናፊነት የማስጠራት ከፍተኛ ጉጉት ፣ አገሬ እንዳትሸነፍ የሚል ከፍተኛ ስጋት እንዳደረበት ይሰማኛል ።"
+    },
+    {
+      "source": "GPAC_blog_sports",
+      "eval_id": 1,
+      "word": "እንዳትሸነፍ",
+      "position": 9,
+      "gold": "VP",
+      "pred": "N",
+      "is_unk": true,
+      "sentence": "ወዳጄ የአገሩን ስም በአሸናፊነት የማስጠራት ከፍተኛ ጉጉት ፣ አገሬ እንዳትሸነፍ የሚል ከፍተኛ ስጋት እንዳደረበት ይሰማኛል ።"
+    },
+    {
+      "source": "GPAC_blog_sports",
+      "eval_id": 2,
+      "word": "እንዲህ",
+      "position": 1,
+      "gold": "ADV",
+      "pred": "NP",
+      "is_unk": true,
+      "sentence": "በሚል እንዲህ ከንቱ ስጋት የሚያንገበግባቸውን አገር ወዳድ ዜጐች እኔ የዋሆች እላቸዋለሁ ።"
+    },
+    {
+      "source": "GPAC_blog_sports",
+      "eval_id": 2,
+      "word": "ከንቱ",
+      "position": 2,
+      "gold": "ADJ",
+      "pred": "N",
+      "is_unk": false,
+      "sentence": "በሚል እንዲህ ከንቱ ስጋት የሚያንገበግባቸውን አገር ወዳድ ዜጐች እኔ የዋሆች እላቸዋለሁ ።"
+    },
+    {
+      "source": "GPAC_blog_sports",
+      "eval_id": 2,
+      "word": "የሚያንገበግባቸውን",
+      "position": 4,
+      "gold": "VREL",
+      "pred": "NP",
+      "is_unk": true,
+      "sentence": "በሚል እንዲህ ከንቱ ስጋት የሚያንገበግባቸውን አገር ወዳድ ዜጐች እኔ የዋሆች እላቸዋለሁ ።"
+    },
+    {
+      "source": "GPAC_blog_sports",
+      "eval_id": 2,
+      "word": "ወዳድ",
+      "position": 6,
+      "gold": "ADJ",
+      "pred": "N",
+      "is_unk": false,
+      "sentence": "በሚል እንዲህ ከንቱ ስጋት የሚያንገበግባቸውን አገር ወዳድ ዜጐች እኔ የዋሆች እላቸዋለሁ ።"
+    },
+    {
+      "source": "GPAC_blog_sports",
+      "eval_id": 2,
+      "word": "ዜጐች",
+      "position": 7,
+      "gold": "N",
+      "pred": "NP",
+      "is_unk": true,
+      "sentence": "በሚል እንዲህ ከንቱ ስጋት የሚያንገበግባቸውን አገር ወዳድ ዜጐች እኔ የዋሆች እላቸዋለሁ ።"
+    },
+    {
+      "source": "GPAC_blog_sports",
+      "eval_id": 2,
+      "word": "እኔ",
+      "position": 8,
+      "gold": "PRON",
+      "pred": "N",
+      "is_unk": true,
+      "sentence": "በሚል እንዲህ ከንቱ ስጋት የሚያንገበግባቸውን አገር ወዳድ ዜጐች እኔ የዋሆች እላቸዋለሁ ።"
+    },
+    {
+      "source": "GPAC_blog_sports",
+      "eval_id": 2,
+      "word": "የዋሆች",
+      "position": 9,
+      "gold": "N",
+      "pred": "VP",
+      "is_unk": true,
+      "sentence": "በሚል እንዲህ ከንቱ ስጋት የሚያንገበግባቸውን አገር ወዳድ ዜጐች እኔ የዋሆች እላቸዋለሁ ።"
+    }
+  ],
+  "4_rare_tags": [
+    {
+      "source": "WIC_test",
+      "sentence_id": 18,
+      "word": "በቅርቡም",
+      "position": 0,
+      "gold": "ADJPC",
+      "pred": "ADV",
+      "is_unk": false,
+      "prev": "<BOS>",
+      "next": "የኬንያው/NP",
+      "train_tag_counts": {
+        "NP": 2,
+        "ADV": 2,
+        "VC": 1,
+        "N": 1
+      },
+      "sentence": "በቅርቡም የኬንያው ፕሬዚዳንት ዳኔል አራፕ ሞይ ሁሉንም ፓርቲዎች በአንድ ተረጴዛ ዙሪያ ለማወያየት ጥረት ማድረጋቸውን ሚስተር አይዲድ ተቁመው ፤ የሶማሌ ብሄራዊ የሽግግር መንግስት ለድርድሩ እንቅፋት በመሆኑ ውይይቱ ካለውጤት መበተኑን አስታውሰዋል ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 31,
+      "word": "መካከል",
+      "position": 13,
+      "gold": "UNC",
+      "pred": "PREP",
+      "is_unk": false,
+      "prev": "ኩንታል/N->N",
+      "next": "የአደጋ/NP",
+      "train_tag_counts": {
+        "PREP": 211,
+        "ADV": 32,
+        "N": 11,
+        "UNC": 4
+      },
+      "sentence": "በኤርትራ መንግስት ወረራ ከቤት ንብረታቸው ለተፈናቀሉ ወገኖች መርጃ ከለጋሽ ድርጅቶች ከተጠየቀው 820 ሺ ኩንታል መካከል የአደጋ መከላከልና ዝግጁነት ኮሚሽን የተረከበው ሩብ ያህሉን ብቻ እንደሆነ በቅርቡ መገለጹ ይታወሳል ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 44,
+      "word": "አምስቱም",
+      "position": 1,
+      "gold": "NUMC",
+      "pred": "N",
+      "is_unk": true,
+      "prev": "በክልሉ/NP->NP",
+      "next": "ዞኖች/N",
+      "train_tag_counts": {},
+      "sentence": "በክልሉ አምስቱም ዞኖች ባሉ 92 ትምህርት ቤቶች በመከናወን ላይ ባለው በዚሁ ፕሮግራም ዘንድሮ 11ሺ 113 ወንዶችና 5ሺ 553 ሴቶች ከ1ኛ እስከ 8ኛ ክፍል ትምህርት በመከታተል ላይ እንደሚገኙ አስተባባሪው ገልጸዋል ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 66,
+      "word": "አወንታዊና",
+      "position": 11,
+      "gold": "ADJC",
+      "pred": "VP",
+      "is_unk": true,
+      "prev": "ግንኙነት/N->N",
+      "next": "አሉታዊ/ADJ",
+      "train_tag_counts": {},
+      "sentence": "አምሳደሮቹና ከፍተኛ ዲፕሎማቶቹ በቆይታቸው በተለይም ያሉፉትን አስር አመታት የኢትዮጵያ የውጭ ግንኙነት አወንታዊና አሉታዊ ገእታዎች መገምገማቸውንና የአገሪቷን የንግድ ፣ ቱሪዝምና ኢንቨስትመንት የእድገት ሁኔታ መቃኘታቸውን ዳይሬክተሩ አስረድተዋል ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 75,
+      "word": "ተርጓሚና",
+      "position": 5,
+      "gold": "ADJC",
+      "pred": "NPC",
+      "is_unk": true,
+      "prev": "፣/PUNC->PUNC",
+      "next": "የአስፈጻሚ/ADJP",
+      "train_tag_counts": {
+        "NC": 1
+      },
+      "sentence": "በቅርቡ በክልሉ ህገ-መንግስት የህግ አውጪ ፣ ተርጓሚና የአስፈጻሚ አካላት ተለይተው መቀመጣቸው በፍትህ አሰጣጥና በሰባዊ መበት አጠባበቅ ረገድ ውጤት ያለው ተግባር ለማከናወን ምቹ ሁኔታ መፍጠሩን ምክትል ርእሰ መስተዳድሩ ተናግረዋል ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 78,
+      "word": "ተርጓሚና",
+      "position": 9,
+      "gold": "ADJC",
+      "pred": "NP",
+      "is_unk": true,
+      "prev": "፣/PUNC->PUNC",
+      "next": "አስፈጻሚ/ADJ",
+      "train_tag_counts": {
+        "NC": 1
+      },
+      "sentence": "ተሳታፊዎቹ በቆይታቸውም ተሻሽሎ በቀረበው በክልሉ ህገ-መንግስት ፣ ህጋውጪ ፣ ተርጓሚና አስፈጻሚ አካላት ሚና ፣ በሰባዊ መበት አጠባበቅና በሌሎችም ፍትህ ነክ ርእሶች ላይ እንደሚወያዩ ዋልታ እንፎርሜሽን ማእከል ዘግቧል ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 118,
+      "word": "ተተክሎና",
+      "position": 3,
+      "gold": "VC",
+      "pred": "NP",
+      "is_unk": true,
+      "prev": "ቦታዎች/N->N",
+      "next": "ትቅም/N",
+      "train_tag_counts": {},
+      "sentence": "መሳሪያው በተጠቀሱት ቦታዎች ተተክሎና ትቅም ላይ ውሎ የሚያሳየው ውጤት ተገምግሞ በሌሎቹ የከተማዋ ክፍሎችና በክልሎች የማስፋፋት ስራ እንደሚቀጥል ባንኩ አመልክቷል ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 124,
+      "word": "ለዚህም",
+      "position": 13,
+      "gold": "PRONPC",
+      "pred": "PRON",
+      "is_unk": false,
+      "prev": "ኢንደሚሳተፉና/VPC->VP",
+      "next": "ከ210/NUMP",
+      "train_tag_counts": {
+        "PRON": 15,
+        "PRONP": 13,
+        "PRONPC": 8,
+        "PREP": 2
+      },
+      "sentence": "በቆጠራውም 13 ሺ 515 የመስክ መረጃ ሰብሳቢዎች ፣ 2ሺ 400 የመስክ ተቆጣጣሪዎች ፣ 300 ባለሙያዎች ኢንደሚሳተፉና ለዚህም ከ210 በላይ ተሽከርካሪዎች መመደባቸውን አስረድተዋል ።"
+    }
+  ],
+  "5_first_order_context_limit": [
+    {
+      "source": "WIC_test",
+      "sentence_id": 2,
+      "word": "የበላይነት",
+      "position": 4,
+      "gold": "NP",
+      "pred": "N",
+      "is_unk": false,
+      "prev": "የህግ/NP->NP",
+      "next": "ሙሉ በሙሉ/ADV",
+      "train_tag_counts": {
+        "NP": 6,
+        "N": 1
+      },
+      "sentence": "የዜጎች መብቶች እንዲከበርና የህግ የበላይነት ሙሉ በሙሉ እንዲረጋገጥ በግንባር ቀደምትነት መሟገት ያለበት የመብቱ ባለቤት የሆነው ህዝብ ነው ሲሉ የፍትህ ሚኒስትሩ አስታወቁ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 2,
+      "word": "ሲሉ",
+      "position": 16,
+      "gold": "NP",
+      "pred": "VP",
+      "is_unk": false,
+      "prev": "ነው/AUX->AUX",
+      "next": "የፍትህ/NP",
+      "train_tag_counts": {
+        "VP": 24,
+        "V": 2,
+        "N": 1,
+        "VC": 1
+      },
+      "sentence": "የዜጎች መብቶች እንዲከበርና የህግ የበላይነት ሙሉ በሙሉ እንዲረጋገጥ በግንባር ቀደምትነት መሟገት ያለበት የመብቱ ባለቤት የሆነው ህዝብ ነው ሲሉ የፍትህ ሚኒስትሩ አስታወቁ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 3,
+      "word": "አስተማማኝ",
+      "position": 7,
+      "gold": "VP",
+      "pred": "ADJ",
+      "is_unk": false,
+      "prev": "እንደገለጹት/VP->VP",
+      "next": "የሆነ/VP",
+      "train_tag_counts": {
+        "ADJ": 3,
+        "N": 2
+      },
+      "sentence": "የፍትህ ሚኒስትር አቶ ሃርቃ ሀሮየ ሰሞኑን እንደገለጹት አስተማማኝ የሆነ ዴሞክራሲያዊ ስራት እንዲመሰረትና የዜጎች መብቶች እንዲከብሩ በመንግስትና በፍትህ ስራቱ በኩል ፈርጀ ብዙ ተግባራት መከናወን ያለባቸው ቢሆንም ጥረቱ ውጤታማ ሊሆን የሚችለው ህዝቡ መብቱን ሲያውቅና ለመብቱም ተሟጋች ሲሆን ነው ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 3,
+      "word": "ያለባቸው",
+      "position": 22,
+      "gold": "VP",
+      "pred": "VREL",
+      "is_unk": false,
+      "prev": "መከናወን/VN->VN",
+      "next": "ቢሆንም/CONJ",
+      "train_tag_counts": {
+        "VREL": 4,
+        "VP": 1
+      },
+      "sentence": "የፍትህ ሚኒስትር አቶ ሃርቃ ሀሮየ ሰሞኑን እንደገለጹት አስተማማኝ የሆነ ዴሞክራሲያዊ ስራት እንዲመሰረትና የዜጎች መብቶች እንዲከብሩ በመንግስትና በፍትህ ስራቱ በኩል ፈርጀ ብዙ ተግባራት መከናወን ያለባቸው ቢሆንም ጥረቱ ውጤታማ ሊሆን የሚችለው ህዝቡ መብቱን ሲያውቅና ለመብቱም ተሟጋች ሲሆን ነው ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 3,
+      "word": "የሚችለው",
+      "position": 27,
+      "gold": "VP",
+      "pred": "VREL",
+      "is_unk": false,
+      "prev": "ሊሆን/VP->VP",
+      "next": "ህዝቡ/N",
+      "train_tag_counts": {
+        "VREL": 8
+      },
+      "sentence": "የፍትህ ሚኒስትር አቶ ሃርቃ ሀሮየ ሰሞኑን እንደገለጹት አስተማማኝ የሆነ ዴሞክራሲያዊ ስራት እንዲመሰረትና የዜጎች መብቶች እንዲከብሩ በመንግስትና በፍትህ ስራቱ በኩል ፈርጀ ብዙ ተግባራት መከናወን ያለባቸው ቢሆንም ጥረቱ ውጤታማ ሊሆን የሚችለው ህዝቡ መብቱን ሲያውቅና ለመብቱም ተሟጋች ሲሆን ነው ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 4,
+      "word": "ወሳኝ",
+      "position": 4,
+      "gold": "N",
+      "pred": "ADJ",
+      "is_unk": false,
+      "prev": "ማሳደግ/VN->VN",
+      "next": "ጉዳይ/N",
+      "train_tag_counts": {
+        "ADJ": 19,
+        "N": 9
+      },
+      "sentence": "በዚህ ረገድ የህዝብን ንቃተ ህግ ማሳደግ ወሳኝ ጉዳይ እንደሆነ የጠቀሱት ሚኒስትሩ ፤ ፍትህ ሚኒስቴር በተያዘውና በተከታታይ አመታት ቅድሚያ ከሚሰጣቸው ተግባራት አንዱ የንቃተ ህግ ማሳደጊያ ስራዎችን ማከናወን እንደሆነ አስረድተዋል ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 4,
+      "word": "የጠቀሱት",
+      "position": 7,
+      "gold": "VP",
+      "pred": "VREL",
+      "is_unk": false,
+      "prev": "እንደሆነ/VP->VP",
+      "next": "ሚኒስትሩ/N",
+      "train_tag_counts": {
+        "VREL": 7,
+        "VP": 4,
+        "V": 1
+      },
+      "sentence": "በዚህ ረገድ የህዝብን ንቃተ ህግ ማሳደግ ወሳኝ ጉዳይ እንደሆነ የጠቀሱት ሚኒስትሩ ፤ ፍትህ ሚኒስቴር በተያዘውና በተከታታይ አመታት ቅድሚያ ከሚሰጣቸው ተግባራት አንዱ የንቃተ ህግ ማሳደጊያ ስራዎችን ማከናወን እንደሆነ አስረድተዋል ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 5,
+      "word": "ያሉት",
+      "position": 8,
+      "gold": "VP",
+      "pred": "VREL",
+      "is_unk": false,
+      "prev": "ነው/AUX->AUX",
+      "next": "አቶ/ADJ",
+      "train_tag_counts": {
+        "VREL": 58,
+        "VP": 22,
+        "V": 3,
+        "AUX": 1
+      },
+      "sentence": "የዴሞክራሲ ስራት አልፋና ኦሜጋው የህግ የበላይነት መከበር ነው ያሉት አቶ ሃርቃ ፤ የዜጎችን ዴሞክራሲያዊ መብቶች የሚያስከብረውን የህግ የበላይነት ለማረጋገጥ ፍትህ ሚኒስቴርና የፍትህ ስራቱ አካላት ብቻ ሳይሆኑ ሁሉም የመንግስት መስሪያ ቤቶችና ግለሰቦች እንዲሁም የሌሎች ክፍሎች ትረት እንደሚያሻ አሳስበዋል ።"
+    }
+  ],
+  "6_tokenisation_preprocessing_effects": [
+    {
+      "source": "WIC_test",
+      "sentence_id": 3,
+      "word": "ፈርጀ ብዙ",
+      "position": 19,
+      "gold": "N",
+      "pred": "VP",
+      "is_unk": true,
+      "prev": "በኩል/PREP->PREP",
+      "next": "ተግባራት/N",
+      "train_tag_counts": {},
+      "sentence": "የፍትህ ሚኒስትር አቶ ሃርቃ ሀሮየ ሰሞኑን እንደገለጹት አስተማማኝ የሆነ ዴሞክራሲያዊ ስራት እንዲመሰረትና የዜጎች መብቶች እንዲከብሩ በመንግስትና በፍትህ ስራቱ በኩል ፈርጀ ብዙ ተግባራት መከናወን ያለባቸው ቢሆንም ጥረቱ ውጤታማ ሊሆን የሚችለው ህዝቡ መብቱን ሲያውቅና ለመብቱም ተሟጋች ሲሆን ነው ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 4,
+      "word": "በዚህ ረገድ",
+      "position": 0,
+      "gold": "CONJ",
+      "pred": "NP",
+      "is_unk": true,
+      "prev": "<BOS>",
+      "next": "የህዝብን/NP",
+      "train_tag_counts": {
+        "CONJ": 1
+      },
+      "sentence": "በዚህ ረገድ የህዝብን ንቃተ ህግ ማሳደግ ወሳኝ ጉዳይ እንደሆነ የጠቀሱት ሚኒስትሩ ፤ ፍትህ ሚኒስቴር በተያዘውና በተከታታይ አመታት ቅድሚያ ከሚሰጣቸው ተግባራት አንዱ የንቃተ ህግ ማሳደጊያ ስራዎችን ማከናወን እንደሆነ አስረድተዋል ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 7,
+      "word": "ያም ሆኖ",
+      "position": 0,
+      "gold": "CONJ",
+      "pred": "NP",
+      "is_unk": true,
+      "prev": "<BOS>",
+      "next": "በፍትህ/NP",
+      "train_tag_counts": {
+        "V": 1
+      },
+      "sentence": "ያም ሆኖ በፍትህ ስራ በተለይም በዳኝነትና በአቃቤ ህግነት የሚሰማሩ ባለሙያዎችን እጥረት ለማቃለል ሚኒስቴር መስሪያቤቱ ትኩረት መስጠቱን ዛሬ ለንባብ ለበቃው አብዮታዊ ዴሞክራሲ ጋዜጣ መግለጻቸውን ዋልታ እንፎርሜሽን ማእከል ዘግቧል ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 8,
+      "word": "ጸረ - ሰብል",
+      "position": 1,
+      "gold": "N",
+      "pred": "NP",
+      "is_unk": true,
+      "prev": "ቢሮው/N->N",
+      "next": "ተባዮችን/N",
+      "train_tag_counts": {},
+      "sentence": "ቢሮው ጸረ - ሰብል ተባዮችን የሚከላከሉ እእዋትን እያባዛ ነው ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 13,
+      "word": "ሁሴን መሀመድ አይዲድ",
+      "position": 10,
+      "gold": "N",
+      "pred": "NP",
+      "is_unk": true,
+      "prev": "\"/PUNC->PUNC",
+      "next": "።/PUNC",
+      "train_tag_counts": {},
+      "sentence": "\" ሽብርተኝነትን ለመዋጋት የሶማሊያ እርቅና ተሃድሶ ምክር ቤት ቆርጦ ተነስቷል \" ሁሴን መሀመድ አይዲድ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 14,
+      "word": "አለም አቀፉ",
+      "position": 0,
+      "gold": "N",
+      "pred": "ADJ",
+      "is_unk": false,
+      "prev": "<BOS>",
+      "next": "ማሀበረሰብ/N",
+      "train_tag_counts": {
+        "ADJ": 7,
+        "N": 2
+      },
+      "sentence": "አለም አቀፉ ማሀበረሰብ ሽብርተኝነትን ለማስቆም ለጀመረው ዘመቻ ሙሉ ድጋፍን እንደሚሰጥ የሶማሊያ የእርቅና የተሃድሶ ምክር ቤት አስታወቀ ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 15,
+      "word": "አለም አቀፉ",
+      "position": 13,
+      "gold": "N",
+      "pred": "ADJ",
+      "is_unk": false,
+      "prev": "ቃለ ምልልስ/N->N",
+      "next": "ማሀበረሰብ/N",
+      "train_tag_counts": {
+        "ADJ": 7,
+        "N": 2
+      },
+      "sentence": "የምክር ቤቱ ሊቀመንበር ሚስተር ሁሴን መሀመድ አይዲድ ዛሬ ከዋልታ እንፎርሜሽን ማእከል ጋ ባደረጉት ቃለ ምልልስ አለም አቀፉ ማሀበረሰብ ሽብርተኝነትን ለመዋጋት እያደረገ ላለው ሁለገብ ዘመቻ ምክር ቤቱ ድጋፍ እንደሚያደርግ አስታውቀዋል ።"
+    },
+    {
+      "source": "WIC_test",
+      "sentence_id": 16,
+      "word": "ምክር ቤታቸው",
+      "position": 10,
+      "gold": "N",
+      "pred": "NP",
+      "is_unk": true,
+      "prev": "ለመበጣጠስ/NP->VP",
+      "next": "ቆርጦ/V",
+      "train_tag_counts": {},
+      "sentence": "ከዚህ አኳያ በተለይ በሶማሌያና በአፍሪካ ቀንድ የተዘረጋውን የአሸባሪዎች መረብ ለመበጣጠስ ምክር ቤታቸው ቆርጦ መነሳቱን ገልጸው ፤ ሽብርተኝነትን ለማጥፋት በሚደረገው ጥረት የአለም አቀፉን እንቅስቃሴ ለማገዝ መዘጋጀቱን ተናግረዋል ።"
+    },
+    {
+      "source": "GPAC_blog_sports",
+      "eval_id": 5,
+      "word": "?",
+      "position": 8,
+      "gold": "PUNC",
+      "pred": "N",
+      "is_unk": true,
+      "sentence": "የዋሆች ስለ ደቡብ አፍሪካው ቢግ ብራዘር ስለምን ትጨነቃላችሁ ?"
+    },
+    {
+      "source": "GPAC_religious_narrative",
+      "eval_id": 19,
+      "word": "?",
+      "position": 11,
+      "gold": "PUNC",
+      "pred": "VP",
+      "is_unk": true,
+      "sentence": "ይሁንና ከሰዎች ክብር ለማግኘት መፈለግ ራሳቸውን ለአምላክ የወሰኑ ክርስቲያኖችንም ሊነካ ይችላል ?"
+    }
+  ]
+}

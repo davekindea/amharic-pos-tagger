@@ -1,0 +1,157 @@
+{
+  "worked_example_sentence": "አዲስ ፕሮጀክት ተጀመረ ።",
+  "worked_example_predicted": [
+    [
+      "አዲስ",
+      "ADJ"
+    ],
+    [
+      "ፕሮጀክት",
+      "N"
+    ],
+    [
+      "ተጀመረ",
+      "V"
+    ],
+    [
+      "።",
+      "PUNC"
+    ]
+  ],
+  "worked_example_log_prob": -23.66907779401818,
+  "underflow_demo": {
+    "sentence_length": 213,
+    "sentence_preview": "አቶ ሃይሌ አሰግዴ - የመሰረተ ልማት ሚኒስትር ዴኤታ አቶ ፊሊጶስ ወልደማርያም - ... - የገቢዎች ምክትል ሚኒስትር ናቸው ።",
+    "raw_float64_product": 0.0,
+    "log_space_score": -1567.8899697154081,
+    "log_sum_verification": -1567.8899697154095,
+    "longest_test_sentence_length": 56,
+    "longest_test_raw_float64_product": 4.503539102566113e-176,
+    "longest_test_log_space_score": -403.75011281204223
+  },
+  "sample_sentences": [
+    {
+      "text": "ኢትዮጵያ የሰላምና የልማት ሀገር ናት ።",
+      "tokens": [
+        {
+          "word": "ኢትዮጵያ",
+          "tag": "N",
+          "is_unk": false
+        },
+        {
+          "word": "የሰላምና",
+          "tag": "NPC",
+          "is_unk": false
+        },
+        {
+          "word": "የልማት",
+          "tag": "NP",
+          "is_unk": false
+        },
+        {
+          "word": "ሀገር",
+          "tag": "N",
+          "is_unk": false
+        },
+        {
+          "word": "ናት",
+          "tag": "V",
+          "is_unk": true
+        },
+        {
+          "word": "።",
+          "tag": "PUNC",
+          "is_unk": false
+        }
+      ],
+      "log_prob": -38.49224777004451
+    },
+    {
+      "text": "ተማሪዎች በዩኒቨርሲቲው ውስጥ አዲስ የምርምር ስራ ጀመሩ ።",
+      "tokens": [
+        {
+          "word": "ተማሪዎች",
+          "tag": "N",
+          "is_unk": false
+        },
+        {
+          "word": "በዩኒቨርሲቲው",
+          "tag": "NP",
+          "is_unk": false
+        },
+        {
+          "word": "ውስጥ",
+          "tag": "PREP",
+          "is_unk": false
+        },
+        {
+          "word": "አዲስ",
+          "tag": "ADJ",
+          "is_unk": false
+        },
+        {
+          "word": "የምርምር",
+          "tag": "NP",
+          "is_unk": false
+        },
+        {
+          "word": "ስራ",
+          "tag": "N",
+          "is_unk": false
+        },
+        {
+          "word": "ጀመሩ",
+          "tag": "V",
+          "is_unk": false
+        },
+        {
+          "word": "።",
+          "tag": "PUNC",
+          "is_unk": false
+        }
+      ],
+      "log_prob": -55.093167795083254
+    },
+    {
+      "text": "በኳንተም ኮምፒውቲንግ ቴክኖሎጂ አዳዲስ ግኝቶች ተመዝግበዋል ።",
+      "tokens": [
+        {
+          "word": "በኳንተም",
+          "tag": "NP",
+          "is_unk": true
+        },
+        {
+          "word": "ኮምፒውቲንግ",
+          "tag": "N",
+          "is_unk": true
+        },
+        {
+          "word": "ቴክኖሎጂ",
+          "tag": "N",
+          "is_unk": false
+        },
+        {
+          "word": "አዳዲስ",
+          "tag": "ADJ",
+          "is_unk": false
+        },
+        {
+          "word": "ግኝቶች",
+          "tag": "N",
+          "is_unk": false
+        },
+        {
+          "word": "ተመዝግበዋል",
+          "tag": "V",
+          "is_unk": false
+        },
+        {
+          "word": "።",
+          "tag": "PUNC",
+          "is_unk": false
+        }
+      ],
+      "log_prob": -43.74788002441336
+    }
+  ]
+}

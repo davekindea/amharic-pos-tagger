@@ -1,0 +1,54 @@
+{
+  "test_sentences": 852,
+  "test_tokens": 21209,
+  "known_tokens": 17462,
+  "unknown_tokens": 3747,
+  "unknown_rate_pct": 17.667,
+  "hmm": {
+    "overall_accuracy": 79.683,
+    "known_accuracy": 89.789,
+    "unknown_accuracy": 32.586,
+    "macro_f1": 53.785,
+    "weighted_f1": 79.358
+  },
+  "mft_baseline": {
+    "default_unk_tag": "N",
+    "overall_accuracy": 79.579,
+    "known_accuracy": 90.746,
+    "unknown_accuracy": 27.542,
+    "macro_f1": 52.718,
+    "weighted_f1": 78.65
+  },
+  "top5_confusions": [
+    {
+      "Gold Tag": "N",
+      "Predicted Tag": "NP",
+      "Count": 378,
+      "Share of Gold Tag (%)": 5.01
+    },
+    {
+      "Gold Tag": "VP",
+      "Predicted Tag": "NP",
+      "Count": 237,
+      "Share of Gold Tag (%)": 15.46
+    },
+    {
+      "Gold Tag": "NP",
+      "Predicted Tag": "N",
+      "Count": 234,
+      "Share of Gold Tag (%)": 6.72
+    },
+    {
+      "Gold Tag": "NP",
+      "Predicted Tag": "VP",
+      "Count": 205,
+      "Share of Gold Tag (%)": 5.89
+    },
+    {
+      "Gold Tag": "VP",
+      "Predicted Tag": "N",
+      "Count": 156,
+      "Share of Gold Tag (%)": 10.18
+    }
+  ]
+}

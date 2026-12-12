@@ -1,0 +1,151 @@
+=== TASK 3 WORKED VITERBI EXAMPLE (FULL 31-TAG MODEL) ===
+Sentence: አዲስ ፕሮጀክት ተጀመረ ።
+Mapped tokens: ['አዲስ', 'ፕሮጀክት', 'ተጀመረ', '።']
+Predicted tags: ['ADJ', 'N', 'V', 'PUNC']
+Best log probability: -23.669078
+
+--- Focus tags shown in compact tables (all 31 tags are in JSON) ---
+ADJ, ADJC, ADV, AUX, N, NC, NP, PREP, PRON, PRONP, PRONPC, PUNC, V, VN, VP, VPC, VREL
+
+--- Initialisation V_1(t) = log pi(t) + log B(t, w_1) ---
+  ADJ      | pi=0.033225 (log=  -3.4045) | B=1.129259e-02 (log=  -4.4836) | V_1=   -7.8881
+  ADJC     | pi=0.000467 (log=  -7.6685) | B=3.346272e-05 (log= -10.3051) | V_1=  -17.9736
+  ADJP     | pi=0.026238 (log=  -3.6405) | B=5.171059e-06 (log= -12.1724) | V_1=  -15.8130
+  ADJPC    | pi=0.001088 (log=  -6.8231) | B=4.858142e-05 (log=  -9.9323) | V_1=  -16.7554
+  ADV      | pi=0.031827 (log=  -3.4474) | B=5.092065e-06 (log= -12.1878) | V_1=  -15.6353
+  AUX      | pi=0.000002 (log= -13.3757) | B=1.083611e-05 (log= -11.4326) | V_1=  -24.8083
+  CONJ     | pi=0.019873 (log=  -3.9184) | B=8.258729e-06 (log= -11.7042) | V_1=  -15.6226
+  INT      | pi=0.000157 (log=  -8.7605) | B=8.010253e-05 (log=  -9.4322) | V_1=  -18.1927
+  N        | pi=0.201669 (log=  -1.6011) | B=2.981708e-04 (log=  -8.1178) | V_1=   -9.7190
+  NC       | pi=0.007298 (log=  -4.9201) | B=2.642818e-06 (log= -12.8437) | V_1=  -17.7638
+  NP       | pi=0.459225 (log=  -0.7782) | B=3.724001e-07 (log= -14.8033) | V_1=  -15.5815
+  NPC      | pi=0.028101 (log=  -3.5719) | B=4.921647e-06 (log= -12.2219) | V_1=  -15.7938
+  NUMC     | pi=0.000157 (log=  -8.7605) | B=7.050197e-05 (log=  -9.5599) | V_1=  -18.3204
+  NUMCR    | pi=0.012577 (log=  -4.3759) | B=2.103563e-06 (log= -13.0719) | V_1=  -17.4478
+  NUMOR    | pi=0.000778 (log=  -7.1591) | B=2.995447e-05 (log= -10.4158) | V_1=  -17.5749
+  NUMP     | pi=0.016458 (log=  -4.1070) | B=4.701811e-06 (log= -12.2676) | V_1=  -16.3745
+  NUMPC    | pi=0.000623 (log=  -7.3817) | B=6.295643e-05 (log=  -9.6731) | V_1=  -17.0548
+  PREP     | pi=0.026238 (log=  -3.6405) | B=2.219342e-06 (log= -13.0183) | V_1=  -16.6588
+  PREPC    | pi=0.000002 (log= -13.3757) | B=7.822278e-05 (log=  -9.4559) | V_1=  -22.8316
+  PRON     | pi=0.022202 (log=  -3.8076) | B=1.069702e-05 (log= -11.4455) | V_1=  -15.2531
+  PRONC    | pi=0.001088 (log=  -6.8231) | B=5.719515e-05 (log=  -9.7690) | V_1=  -16.5922
+  PRONP    | pi=0.062101 (log=  -2.7790) | B=7.559493e-06 (log= -11.7927) | V_1=  -14.5717
+  PRONPC   | pi=0.004659 (log=  -5.3690) | B=5.439513e-05 (log=  -9.8192) | V_1=  -15.1882
+  PUNC     | pi=0.006677 (log=  -5.0091) | B=8.991318e-07 (log= -13.9218) | V_1=  -18.9309
+  UNC      | pi=0.002796 (log=  -5.8796) | B=3.970775e-05 (log= -10.1340) | V_1=  -16.0135
+  V        | pi=0.004659 (log=  -5.3690) | B=9.848491e-07 (log= -13.8308) | V_1=  -19.1997
+  VC       | pi=0.003728 (log=  -5.5920) | B=3.638481e-05 (log= -10.2214) | V_1=  -15.8134
+  VN       | pi=0.000933 (log=  -6.9771) | B=2.364156e-06 (log= -12.9551) | V_1=  -19.9322
+  VP       | pi=0.019873 (log=  -3.9184) | B=7.964421e-07 (log= -14.0431) | V_1=  -17.9615
+  VPC      | pi=0.000778 (log=  -7.1591) | B=1.258115e-05 (log= -11.2833) | V_1=  -18.4424
+  VREL     | pi=0.004504 (log=  -5.4028) | B=1.648576e-06 (log= -13.3156) | V_1=  -18.7184
+
+--- Recursion Step i=2, word='ፕሮጀክት' (mapped='ፕሮጀክት') ---
+  to ADJ      | best_prev=ADJ      (V_prev=  -7.8881, logA= -3.6025) | logB= -13.5077 | V_2=  -24.9983
+  to ADJC     | best_prev=ADJ      (V_prev=  -7.8881, logA= -6.6874) | logB= -10.3051 | V_2=  -24.8806
+  to ADJP     | best_prev=ADJ      (V_prev=  -7.8881, logA= -5.5532) | logB= -12.1724 | V_2=  -25.6137
+  to ADJPC    | best_prev=N        (V_prev=  -9.7190, logA= -7.8136) | logB=  -9.9323 | V_2=  -27.4648
+  to ADV      | best_prev=N        (V_prev=  -9.7190, logA= -4.0377) | logB= -12.1878 | V_2=  -25.9445
+  to AUX      | best_prev=ADJ      (V_prev=  -7.8881, logA= -5.0569) | logB= -11.4326 | V_2=  -24.3776
+  to CONJ     | best_prev=ADJ      (V_prev=  -7.8881, logA= -5.5181) | logB= -11.7042 | V_2=  -25.1104
+  to INT      | best_prev=N        (V_prev=  -9.7190, logA=-10.9395) | logB=  -9.4322 | V_2=  -30.0907
+  to N        | best_prev=ADJ      (V_prev=  -7.8881, logA= -0.3560) | logB=  -6.3564 | V_2=  -14.6005
+  to NC       | best_prev=ADJ      (V_prev=  -7.8881, logA= -3.4390) | logB= -12.8437 | V_2=  -24.1707
+  to NP       | best_prev=ADJ      (V_prev=  -7.8881, logA= -2.3121) | logB= -14.8033 | V_2=  -25.0034
+  to NPC      | best_prev=ADJ      (V_prev=  -7.8881, logA= -5.1966) | logB= -12.2219 | V_2=  -25.3066
+  to NUMC     | best_prev=N        (V_prev=  -9.7190, logA= -9.3381) | logB=  -9.5599 | V_2=  -28.6169
+  to NUMCR    | best_prev=ADJ      (V_prev=  -7.8881, logA= -5.3889) | logB= -13.0719 | V_2=  -26.3489
+  to NUMOR    | best_prev=ADJ      (V_prev=  -7.8881, logA= -6.8051) | logB= -10.4158 | V_2=  -25.1090
+  to NUMP     | best_prev=N        (V_prev=  -9.7190, logA= -4.2800) | logB= -12.2676 | V_2=  -26.2665
+  to NUMPC    | best_prev=N        (V_prev=  -9.7190, logA= -9.1561) | logB=  -9.6731 | V_2=  -28.5481
+  to PREP     | best_prev=N        (V_prev=  -9.7190, logA= -3.2624) | logB= -13.0183 | V_2=  -25.9997
+  to PREPC    | best_prev=N        (V_prev=  -9.7190, logA=-10.2514) | logB=  -9.4559 | V_2=  -29.4263
+  to PRON     | best_prev=N        (V_prev=  -9.7190, logA= -5.6412) | logB= -11.4455 | V_2=  -26.8057
+  to PRONC    | best_prev=N        (V_prev=  -9.7190, logA= -9.1561) | logB=  -9.7690 | V_2=  -28.6441
+  to PRONP    | best_prev=N        (V_prev=  -9.7190, logA= -4.9630) | logB= -11.7927 | V_2=  -26.4747
+  to PRONPC   | best_prev=N        (V_prev=  -9.7190, logA= -8.3097) | logB=  -9.8192 | V_2=  -27.8479
+  to PUNC     | best_prev=N        (V_prev=  -9.7190, logA= -3.1506) | logB= -13.9218 | V_2=  -26.7914
+  to UNC      | best_prev=N        (V_prev=  -9.7190, logA= -7.2857) | logB= -10.1340 | V_2=  -27.1386
+  to V        | best_prev=N        (V_prev=  -9.7190, logA= -2.4233) | logB=  -9.2157 | V_2=  -21.3580
+  to VC       | best_prev=ADJ      (V_prev=  -7.8881, logA= -7.0923) | logB= -10.2214 | V_2=  -25.2018
+  to VN       | best_prev=ADJ      (V_prev=  -7.8881, logA= -4.1672) | logB= -12.9551 | V_2=  -25.0103
+  to VP       | best_prev=ADJ      (V_prev=  -7.8881, logA= -3.1621) | logB= -14.0431 | V_2=  -25.0933
+  to VPC      | best_prev=ADJ      (V_prev=  -7.8881, logA= -6.1125) | logB= -11.2833 | V_2=  -25.2839
+  to VREL     | best_prev=ADJ      (V_prev=  -7.8881, logA= -3.5151) | logB= -13.3156 | V_2=  -24.7187
+
+--- Recursion Step i=3, word='ተጀመረ' (mapped='ተጀመረ') ---
+  to ADJ      | best_prev=N        (V_prev= -14.6005, logA= -3.1319) | logB= -13.5077 | V_3=  -31.2401
+  to ADJC     | best_prev=N        (V_prev= -14.6005, logA= -7.3116) | logB= -10.3051 | V_3=  -32.2173
+  to ADJP     | best_prev=N        (V_prev= -14.6005, logA= -4.4865) | logB= -12.1724 | V_3=  -31.2594
+  to ADJPC    | best_prev=N        (V_prev= -14.6005, logA= -7.8136) | logB=  -9.9323 | V_3=  -32.3464
+  to ADV      | best_prev=N        (V_prev= -14.6005, logA= -4.0377) | logB= -12.1878 | V_3=  -30.8261
+  to AUX      | best_prev=N        (V_prev= -14.6005, logA= -5.6764) | logB= -11.4326 | V_3=  -31.7096
+  to CONJ     | best_prev=N        (V_prev= -14.6005, logA= -4.7429) | logB= -11.7042 | V_3=  -31.0477
+  to INT      | best_prev=N        (V_prev= -14.6005, logA=-10.9395) | logB=  -9.4322 | V_3=  -34.9723
+  to N        | best_prev=N        (V_prev= -14.6005, logA= -1.2297) | logB= -15.5568 | V_3=  -31.3871
+  to NC       | best_prev=N        (V_prev= -14.6005, logA= -3.9620) | logB= -12.8437 | V_3=  -31.4062
+  to NP       | best_prev=N        (V_prev= -14.6005, logA= -1.8489) | logB= -14.8033 | V_3=  -31.2527
+  to NPC      | best_prev=N        (V_prev= -14.6005, logA= -4.4027) | logB= -12.2219 | V_3=  -31.2251
+  to NUMC     | best_prev=N        (V_prev= -14.6005, logA= -9.3381) | logB=  -9.5599 | V_3=  -33.4985
+  to NUMCR    | best_prev=N        (V_prev= -14.6005, logA= -3.6139) | logB= -13.0719 | V_3=  -31.2863
+  to NUMOR    | best_prev=N        (V_prev= -14.6005, logA= -6.7009) | logB= -10.4158 | V_3=  -31.7172
+  to NUMP     | best_prev=N        (V_prev= -14.6005, logA= -4.2800) | logB= -12.2676 | V_3=  -31.1481
+  to NUMPC    | best_prev=N        (V_prev= -14.6005, logA= -9.1561) | logB=  -9.6731 | V_3=  -33.4297
+  to PREP     | best_prev=N        (V_prev= -14.6005, logA= -3.2624) | logB= -13.0183 | V_3=  -30.8813
+  to PREPC    | best_prev=N        (V_prev= -14.6005, logA=-10.2514) | logB=  -9.4559 | V_3=  -34.3079
+  to PRON     | best_prev=N        (V_prev= -14.6005, logA= -5.6412) | logB= -11.4455 | V_3=  -31.6873
+  to PRONC    | best_prev=N        (V_prev= -14.6005, logA= -9.1561) | logB=  -9.7690 | V_3=  -33.5257
+  to PRONP    | best_prev=N        (V_prev= -14.6005, logA= -4.9630) | logB= -11.7927 | V_3=  -31.3563
+  to PRONPC   | best_prev=N        (V_prev= -14.6005, logA= -8.3097) | logB=  -9.8192 | V_3=  -32.7295
+  to PUNC     | best_prev=N        (V_prev= -14.6005, logA= -3.1506) | logB= -13.9218 | V_3=  -31.6729
+  to UNC      | best_prev=N        (V_prev= -14.6005, logA= -7.2857) | logB= -10.1340 | V_3=  -32.0202
+  to V        | best_prev=N        (V_prev= -14.6005, logA= -2.4233) | logB=  -5.6700 | V_3=  -22.6939
+  to VC       | best_prev=N        (V_prev= -14.6005, logA= -6.6056) | logB= -10.2214 | V_3=  -31.4275
+  to VN       | best_prev=N        (V_prev= -14.6005, logA= -3.3137) | logB= -12.9551 | V_3=  -30.8693
+  to VP       | best_prev=N        (V_prev= -14.6005, logA= -2.1443) | logB= -14.0431 | V_3=  -30.7879
+  to VPC      | best_prev=N        (V_prev= -14.6005, logA= -5.0067) | logB= -11.2833 | V_3=  -30.8905
+  to VREL     | best_prev=N        (V_prev= -14.6005, logA= -3.0360) | logB= -13.3156 | V_3=  -30.9521
+
+--- Recursion Step i=4, word='።' (mapped='።') ---
+  to ADJ      | best_prev=V        (V_prev= -22.6939, logA= -4.5786) | logB= -13.5077 | V_4=  -40.7802
+  to ADJC     | best_prev=V        (V_prev= -22.6939, logA= -9.2035) | logB= -10.3051 | V_4=  -42.2025
+  to ADJP     | best_prev=V        (V_prev= -22.6939, logA= -5.4520) | logB= -12.1724 | V_4=  -40.3183
+  to ADJPC    | best_prev=V        (V_prev= -22.6939, logA= -7.8247) | logB=  -9.9323 | V_4=  -40.4508
+  to ADV      | best_prev=V        (V_prev= -22.6939, logA= -5.6023) | logB= -12.1878 | V_4=  -40.4840
+  to AUX      | best_prev=V        (V_prev= -22.6939, logA= -4.1572) | logB= -11.4326 | V_4=  -38.2836
+  to CONJ     | best_prev=V        (V_prev= -22.6939, logA= -5.9550) | logB= -11.7042 | V_4=  -40.3531
+  to INT      | best_prev=V        (V_prev= -22.6939, logA=-13.8186) | logB=  -9.4322 | V_4=  -45.9447
+  to N        | best_prev=V        (V_prev= -22.6939, logA= -3.0417) | logB= -15.5568 | V_4=  -41.2924
+  to NC       | best_prev=V        (V_prev= -22.6939, logA= -5.3012) | logB= -12.8437 | V_4=  -40.8388
+  to NP       | best_prev=V        (V_prev= -22.6939, logA= -2.7677) | logB= -14.8033 | V_4=  -40.2649
+  to NPC      | best_prev=V        (V_prev= -22.6939, logA= -5.7792) | logB= -12.2219 | V_4=  -40.6949
+  to NUMC     | best_prev=V        (V_prev= -22.6939, logA=-13.8186) | logB=  -9.5599 | V_4=  -46.0724
+  to NUMCR    | best_prev=V        (V_prev= -22.6939, logA= -4.8695) | logB= -13.0719 | V_4=  -40.6353
+  to NUMOR    | best_prev=V        (V_prev= -22.6939, logA= -9.2035) | logB= -10.4158 | V_4=  -42.3132
+  to NUMP     | best_prev=V        (V_prev= -22.6939, logA= -5.0086) | logB= -12.2676 | V_4=  -39.9700
+  to NUMPC    | best_prev=V        (V_prev= -22.6939, logA= -8.1115) | logB=  -9.6731 | V_4=  -40.4784
+  to PREP     | best_prev=V        (V_prev= -22.6939, logA= -4.9506) | logB= -13.0183 | V_4=  -40.6628
+  to PREPC    | best_prev=V        (V_prev= -22.6939, logA=-13.8186) | logB=  -9.4559 | V_4=  -45.9684
+  to PRON     | best_prev=V        (V_prev= -22.6939, logA= -6.2172) | logB= -11.4455 | V_4=  -40.3566
+  to PRONC    | best_prev=V        (V_prev= -22.6939, logA= -7.8247) | logB=  -9.7690 | V_4=  -40.2876
+  to PRONP    | best_prev=V        (V_prev= -22.6939, logA= -6.5737) | logB= -11.7927 | V_4=  -41.0603
+  to PRONPC   | best_prev=V        (V_prev= -22.6939, logA= -9.2035) | logB=  -9.8192 | V_4=  -41.7166
+  to PUNC     | best_prev=V        (V_prev= -22.6939, logA= -0.4290) | logB=  -0.5462 | V_4=  -23.6691
+  to UNC      | best_prev=V        (V_prev= -22.6939, logA= -7.6020) | logB= -10.1340 | V_4=  -40.4299
+  to V        | best_prev=V        (V_prev= -22.6939, logA= -3.2096) | logB= -13.8308 | V_4=  -39.7342
+  to VC       | best_prev=V        (V_prev= -22.6939, logA= -8.1115) | logB= -10.2214 | V_4=  -41.0267
+  to VN       | best_prev=V        (V_prev= -22.6939, logA= -3.4704) | logB= -12.9551 | V_4=  -39.1194
+  to VP       | best_prev=V        (V_prev= -22.6939, logA= -2.8504) | logB= -14.0431 | V_4=  -39.5874
+  to VPC      | best_prev=V        (V_prev= -22.6939, logA= -5.4066) | logB= -11.2833 | V_4=  -39.3837
+  to VREL     | best_prev=V        (V_prev= -22.6939, logA= -3.4143) | logB= -13.3156 | V_4=  -39.4238
+
+--- Termination ---
+  t_4* = argmax_t V_4(t) = PUNC (score = -23.669078)
+
+--- Backtracking ---
+  i=4: PUNC
+  i=3: bp_4(PUNC) = V
+  i=2: bp_3(V) = N
+  i=1: bp_2(N) = ADJ
+
+Final output sequence: [('አዲስ', 'ADJ'), ('ፕሮጀክት', 'N'), ('ተጀመረ', 'V'), ('።', 'PUNC')]

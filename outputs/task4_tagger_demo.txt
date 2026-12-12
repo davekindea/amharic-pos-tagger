@@ -1,0 +1,74 @@
+=== TASK 4: INTEGRATED TAGGER DEMONSTRATION (5 SENTENCES NOT IN WIC) ===
+
+Sentence 1: ጠቅላይ ሚኒስትሩ ከአፍሪካ ህብረት መሪዎች ጋር ተወያዩ ።
+Word                     Tag        Vocab Status
+------------------------------------------------
+ጠቅላይ                     ADJ        KNOWN
+ሚኒስትሩ                    N          KNOWN
+ከአፍሪካ                    NP         KNOWN
+ህብረት                     N          KNOWN
+መሪዎች                     N          KNOWN
+ጋር                       PREP       KNOWN
+ተወያዩ                     V          KNOWN
+።                        PUNC       KNOWN
+------------------------------------------------
+Log-space Viterbi score: -63.4992
+
+Sentence 2: በአዲስ አበባ ዩኒቨርሲቲ የሰው ሰራሽ አስተውሎት ስልጠና ተሰጠ ።
+Word                     Tag        Vocab Status
+------------------------------------------------
+በአዲስ                     ADJP       KNOWN
+አበባ                      N          KNOWN
+ዩኒቨርሲቲ                   N          KNOWN
+የሰው                      NP         KNOWN
+ሰራሽ                      N          KNOWN
+አስተውሎት                   NP         <UNK>
+ስልጠና                     N          KNOWN
+ተሰጠ                      V          KNOWN
+።                        PUNC       KNOWN
+------------------------------------------------
+Log-space Viterbi score: -66.1256
+
+Sentence 3: ኢትዮጵያ በቡና ምርት ከአለም ታዋቂ ሀገራት አንዷ ናት ።
+Word                     Tag        Vocab Status
+------------------------------------------------
+ኢትዮጵያ                    N          KNOWN
+በቡና                      NP         <UNK>
+ምርት                      N          KNOWN
+ከአለም                     NP         KNOWN
+ታዋቂ                      ADJ        KNOWN
+ሀገራት                     N          <UNK>
+አንዷ                      NUMCR      KNOWN
+ናት                       V          <UNK>
+።                        PUNC       KNOWN
+------------------------------------------------
+Log-space Viterbi score: -58.1233
+
+Sentence 4: አርሶ አደሮቹ ዘመናዊ የመስኖ ግብርና ዘዴዎችን እየተጠቀሙ ነው ።
+Word                     Tag        Vocab Status
+------------------------------------------------
+አርሶ                      N          KNOWN
+አደሮቹ                     VP         <UNK>
+ዘመናዊ                     ADJ        KNOWN
+የመስኖ                     NP         KNOWN
+ግብርና                     N          KNOWN
+ዘዴዎችን                    N          KNOWN
+እየተጠቀሙ                   VP         <UNK>
+ነው                       AUX        KNOWN
+።                        PUNC       KNOWN
+------------------------------------------------
+Log-space Viterbi score: -58.5269
+
+Sentence 5: ወጣቶች በዲጂታል ኢኮኖሚና በስራ ፈጠራ ዘርፍ ተሰማርተዋል ።
+Word                     Tag        Vocab Status
+------------------------------------------------
+ወጣቶች                     N          KNOWN
+በዲጂታል                    NP         <UNK>
+ኢኮኖሚና                    N          <UNK>
+በስራ                      NP         KNOWN
+ፈጠራ                      N          KNOWN
+ዘርፍ                      N          KNOWN
+ተሰማርተዋል                  V          KNOWN
+።                        PUNC       KNOWN
+------------------------------------------------
+Log-space Viterbi score: -53.4207

@@ -1,0 +1,104 @@
+{
+  "random_seed": 42,
+  "raw_total_lines": 204821,
+  "raw_token_lines": 200561,
+  "total_articles": 1065,
+  "total_sentences": 8062,
+  "total_tokens": 200489,
+  "distinct_tags": 31,
+  "subsets": [
+    {
+      "Subset": "Train",
+      "Articles": 852,
+      "Sentences": 6441,
+      "Tokens": 160134,
+      "Word Types": 29365,
+      "POS Tags": 31,
+      "Mean Sent Length": 24.86
+    },
+    {
+      "Subset": "Val",
+      "Articles": 106,
+      "Sentences": 769,
+      "Tokens": 19146,
+      "Word Types": 7106,
+      "POS Tags": 29,
+      "Mean Sent Length": 24.9
+    },
+    {
+      "Subset": "Test",
+      "Articles": 107,
+      "Sentences": 852,
+      "Tokens": 21209,
+      "Word Types": 7510,
+      "POS Tags": 29,
+      "Mean Sent Length": 24.89
+    },
+    {
+      "Subset": "Overall",
+      "Articles": 1065,
+      "Sentences": 8062,
+      "Tokens": 200489,
+      "Word Types": 33856,
+      "POS Tags": 31,
+      "Mean Sent Length": 24.87
+    }
+  ],
+  "decisions": [
+    {
+      "Rule": "Structural markup skipped (<doc>, <title>, </title>, <dateline>)",
+      "Action": "Used <doc> and <title>/</title> for boundaries; skipped markup lines",
+      "Count": 4260
+    },
+    {
+      "Rule": "Missing POS tag on '።\\t::' (2-column line)",
+      "Action": "Fixed by assigning POS tag PUNC",
+      "Count": 1
+    },
+    {
+      "Rule": "Stray numeric article-footer 2-column lines (e.g. '1\\t1', '75\\t75')",
+      "Action": "Dropped (non-token HTML/page artifacts with no POS tag)",
+      "Count": 15
+    },
+    {
+      "Rule": "Empty word token lines ('\\tPUNC\\t', '\\tV\\t', '\\tVN\\t')",
+      "Action": "Dropped",
+      "Count": 31
+    },
+    {
+      "Rule": "Unsegmented full-sentence lines mistagged as single PUNC",
+      "Action": "Dropped (lack word-level gold POS tags)",
+      "Count": 8
+    },
+    {
+      "Rule": "Corrupted PUNC lines merging Ethiopic text and punctuation",
+      "Action": "Replaced trailing '።' with ('።', 'PUNC') where sentence-final; dropped corrupted prefix/token",
+      "Count": 47
+    },
+    {
+      "Rule": "Sentence-ending '።' mistagged as V, CONJ, or NUMC",
+      "Action": "Fixed POS tag to PUNC",
+      "Count": 5
+    },
+    {
+      "Rule": "Trailing Amharic punctuation (።, ፣, ፤) glued to non-PUNC token",
+      "Action": "Split into (word, original_tag) + (punct, PUNC)",
+      "Count": 21
+    },
+    {
+      "Rule": "WIC multi-word expression tokens (internal space, e.g. 'ኪሎ ሜትር\\tN')",
+      "Action": "Kept intact to preserve original word-tag alignment",
+      "Count": 5417
+    },
+    {
+      "Rule": "Punctuation tokens (PUNC)",
+      "Action": "Kept all PUNC tokens as boundary and syntactic cues",
+      "Count": 13762
+    },
+    {
+      "Rule": "Amharic Unicode homophone normalisation",
+      "Action": "None applied (preserved exact WIC surface orthography)",
+      "Count": 0
+    }
+  ]
+}

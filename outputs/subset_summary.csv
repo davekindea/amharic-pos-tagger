@@ -1,0 +1,5 @@
+Subset,Articles,Sentences,Tokens,Word Types,POS Tags,Mean Sent Length
+Train,852,6441,160134,29365,31,24.86
+Val,106,769,19146,7106,29,24.9
+Test,107,852,21209,7510,29,24.89
+Overall,1065,8062,200489,33856,31,24.87
