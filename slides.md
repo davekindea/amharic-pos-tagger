@@ -54,32 +54,40 @@ author: davekindea
 | System | Overall | Known | Unknown | Macro F1 |
 |---|---:|---:|---:|---:|
 | MFT Baseline | 79.579% | **90.746%** | 27.542% | 52.718% |
-| **HMM + Viterbi** | **79.683%** | 89.789% | **32.586%** | **53.785%** |
+| Baseline HMM (`<UNK>` only) | 79.683% | 89.789% | 32.586% | 53.785% |
+| **Improved HMM (`<UNK>` classes)** | **85.605%** | 89.812% | **65.999%** | **56.127%** |
 
-- Overall gain is small (`+0.104%`); HMM is slightly worse on known words (`-0.957%`)
-- Gain comes almost entirely from **unknown words (`+5.044%`)**
+- Baseline HMM barely beat MFT (`+0.104%`); morphological `<UNK>` classes raise overall accuracy by **`+5.92%`** and double unknown-word accuracy (**`32.6% → 66.0%`**)
 
 ---
 
-## 6. Per-Tag Performance & Top-5 Confusions (WIC Test)
+## 6. Unknown-Word Classes & Ablation (`src/unk_classes.py`)
+- **Surface classes**: `<U_PUNC>` (`?`, `(`, `)`), `<U_NUM>` (`2011`), `<U_LATIN>`
+- **Affix classes (from train only)**: top 120 prefixes (`<U_Pበ>`, `<U_Pየ>`, …) + top 60 suffixes (`<U_Sና>`, …)
+- **Homophone folding**: `ሐ/ኀ→ሀ`, `ሠ→ሰ`, `ዐ→አ`, `ፀ→ጸ`
+- **Validation Ablation**: `79.432%` (base) → `80.085%` (+punc/num/latin) → `82.284%` (+suffixes) → **`85.647%`** (+prefixes)
+
+---
+
+## 7. Per-Tag Performance & Top-5 Confusions (WIC Test)
 - **Best tags (F1)**: `PUNC` (`1.0000`), `PREP` (`0.9051`), `N` (`0.8800`), `V` (`0.8444`), `NUMOR` (`0.8400`)
 - **Worst tags (F1)**: `VPC` (`0.1417`), `UNC` (`0.1667`), `NUMPC`/`PRONPC`/`NUMC` (`0.0000` — sparse support)
 - **Top-5 Confusions**:
-  1. `N → NP` (`378`, `5.01%`)
-  2. `VP → NP` (`237`, `15.46%`)
-  3. `NP → N` (`234`, `6.72%`)
-  4. `NP → VP` (`205`, `5.89%`)
-  5. `VP → N` (`156`, `10.18%`)
+  1. `VP → NP` (`180`, `11.74%`)
+  2. `VP → VREL` (`154`, `10.05%`)
+  3. `NP → VP` (`139`, `3.99%`)
+  4. `NC → N` (`117`, `24.68%`)
+  5. `ADJP → NP` (`114`, `47.30%`)
 
 ---
 
-## 7. GPAC Out-of-Domain & Error Analysis
-- **Application (600 sents / 10,046 tokens)**: **41.51% OOV** (`?`, `(`, `)`, homophones `ዓ/አ`, `ሠ/ሰ`)
-- **Manual Eval (25 sents / 324 tokens)**: **70.68% Acc** (`92.50%` known, `35.48%` UNK); Macro F1 = `54.73%` (21 observed) / `37.07%` (all 31)
-- **Key Fixes**: homophone & `፡፡→።` normalisation, `<UNK_PUNC>` / affix-aware `<UNK>` classes, 2nd-order HMM or CRF/BiLSTM-CRF
+## 8. GPAC Out-of-Domain & Error Analysis
+- **Application (600 sents / 10,046 tokens)**: OOV dropped **`41.51% → 39.03%`**
+- **Manual Eval (25 sents / 324 tokens)**: Accuracy jumped **`70.68% → 81.17%`** (`92.16%` known, **`62.50%` UNK**); Macro F1 = `63.53%` (21 obs) / `43.03%` (all 31)
+- **Next steps**: back-off emissions for known words, trigram transitions, merging WIC multi-word expressions
 
 ---
 
-## 8. Live Demo
+## 9. Live Demo
 - **CLI / Presentation**: `python presentation_demo.py --interactive`
 - **Streamlit Web App**: `streamlit run app.py` (`http://localhost:8501`)

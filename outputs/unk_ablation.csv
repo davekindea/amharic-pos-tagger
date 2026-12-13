@@ -1,0 +1,6 @@
+Configuration,Val Accuracy (%),Val Known Acc (%),Val UNK Acc (%),Val Macro F1 (%)
+1. Baseline (<UNK> only),79.432,90.368,30.372,51.777
+2. + Punct / Num / Latin,80.085,90.355,34.011,52.221
+3. + Suffixes (top 60),82.284,90.278,46.418,53.327
+4. + Prefixes (top 120),85.647,90.317,64.699,53.875
+5. + Homophone folding (full),85.647,90.317,64.699,53.875

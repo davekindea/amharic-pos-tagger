@@ -185,8 +185,9 @@ def run_viterbi_deliverables(
     sample_outputs = []
     for txt in sample_texts:
         toks = tokenize_text(txt)
-        preds, lprob, is_unk = viterbi_decode(
-            toks,
+        mapped_toks, is_unk = model.encode_words(toks)
+        preds, lprob, _ = viterbi_decode(
+            mapped_toks,
             model.tags,
             model.word_to_idx,
             model.unk_idx,

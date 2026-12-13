@@ -1,8 +1,8 @@
 {
   "sentences_extracted": 600,
   "total_tokens": 10046,
-  "unknown_tokens": 4170,
-  "unknown_rate_pct": 41.509,
+  "unknown_tokens": 3921,
+  "unknown_rate_pct": 39.03,
   "top_unknown_words": [
     [
       "?",
@@ -45,15 +45,7 @@
       11
     ],
     [
-      "መሠረት",
-      11
-    ],
-    [
       "ዓለም",
-      11
-    ],
-    [
-      "ብሔረሰብ",
       11
     ],
     [
@@ -70,10 +62,6 @@
     ],
     [
       "ሺህ",
-      8
-    ],
-    [
-      "መንግሥት",
       8
     ],
     [
@@ -103,91 +91,107 @@
     [
       "እኮ",
       7
+    ],
+    [
+      "የአዲስ",
+      7
+    ],
+    [
+      "ቴክኖሎጂዎች",
+      7
+    ],
+    [
+      "ኮሪያ",
+      7
     ]
   ],
   "domain_oov_breakdown": {
     "blog_sports": {
       "tokens": 1662,
-      "unknown": 928,
-      "unknown_rate_pct": 55.836
+      "unknown": 919,
+      "unknown_rate_pct": 55.295
     },
     "business_economy": {
       "tokens": 2579,
-      "unknown": 1005,
-      "unknown_rate_pct": 38.969
+      "unknown": 894,
+      "unknown_rate_pct": 34.665
     },
     "modern_news": {
       "tokens": 2659,
-      "unknown": 857,
-      "unknown_rate_pct": 32.23
+      "unknown": 801,
+      "unknown_rate_pct": 30.124
     },
     "religious_narrative": {
       "tokens": 1858,
-      "unknown": 837,
-      "unknown_rate_pct": 45.048
+      "unknown": 783,
+      "unknown_rate_pct": 42.142
     },
     "general_prose": {
       "tokens": 1288,
-      "unknown": 543,
-      "unknown_rate_pct": 42.158
+      "unknown": 524,
+      "unknown_rate_pct": 40.683
     }
   },
   "predicted_tag_distribution": [
     [
       "N",
-      3237
+      3620
     ],
     [
       "NP",
-      2156
-    ],
-    [
-      "VP",
-      1069
+      1459
     ],
     [
       "PUNC",
-      840
+      915
     ],
     [
       "V",
-      765
+      805
     ],
     [
-      "PREP",
-      354
-    ],
-    [
-      "ADJ",
-      272
+      "VP",
+      723
     ],
     [
       "VREL",
-      242
+      478
     ],
     [
-      "AUX",
-      197
+      "PREP",
+      349
     ],
     [
-      "NUMCR",
-      163
+      "ADJ",
+      302
     ],
     [
       "VN",
-      129
+      246
+    ],
+    [
+      "NUMCR",
+      215
+    ],
+    [
+      "AUX",
+      204
     ],
     [
       "CONJ",
-      127
+      132
     ],
     [
-      "ADV",
-      95
+      "NC",
+      121
     ],
     [
       "PRON",
-      93
+      103
+    ],
+    [
+      "ADV",
+      88
     ],
     [
       "PRONP",
@@ -195,42 +199,42 @@
     ],
     [
       "NUMP",
-      70
+      76
     ],
     [
       "NPC",
-      53
-    ],
-    [
-      "NC",
-      51
+      70
     ],
     [
       "ADJP",
-      33
+      32
     ],
     [
       "NUMOR",
       6
     ],
     [
+      "ADJC",
+      6
+    ],
+    [
       "UNC",
-      4
+      5
+    ],
+    [
+      "VPC",
+      3
     ],
     [
       "VC",
       2
     ],
     [
-      "ADJC",
-      2
-    ],
-    [
-      "VPC",
-      2
-    ],
-    [
       "ADJPC",
+      2
+    ],
+    [
+      "PRONC",
       1
     ]
   ]

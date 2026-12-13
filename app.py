@@ -149,8 +149,9 @@ def main() -> None:
 
         tokens = tokenize_text(sentence_input)
         if tokens:
-            pred_tags, log_prob, is_unk = viterbi_decode(
-                tokens,
+            mapped_tokens, is_unk = model.encode_words(tokens)
+            pred_tags, log_prob, _ = viterbi_decode(
+                mapped_tokens,
                 model.tags,
                 model.word_to_idx,
                 model.unk_idx,
@@ -161,14 +162,14 @@ def main() -> None:
             render_tag_badges(tokens, pred_tags, is_unk)
 
             rows = []
-            for tok, tag, unk in zip(tokens, pred_tags, is_unk):
+            for tok, m_tok, tag, unk in zip(tokens, mapped_tokens, pred_tags, is_unk):
                 ti = model.tag_to_idx[tag]
-                wi = model.word_to_idx.get(tok, model.unk_idx)
+                wi = model.word_to_idx.get(m_tok, model.unk_idx)
                 rows.append(
                     {
                         "Word": tok,
                         "Predicted POS Tag": tag,
-                        "Vocab Status": "<UNK>" if unk else "KNOWN",
+                        "Vocab Status": m_tok if unk else "KNOWN",
                         "Emission P(w | tag)": f"{model.B[ti, wi]:.6e}",
                     }
                 )
@@ -210,8 +211,9 @@ def main() -> None:
         )
         trace_tokens = tokenize_text(trace_input)
         if 1 <= len(trace_tokens) <= 10:
+            mapped_trace_tokens, _ = model.encode_words(trace_tokens)
             trace = viterbi_decode_with_trace(
-                trace_tokens,
+                mapped_trace_tokens,
                 model.tags,
                 model.word_to_idx,
                 model.unk_idx,

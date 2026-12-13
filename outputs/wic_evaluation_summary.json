@@ -5,11 +5,11 @@
   "unknown_tokens": 3747,
   "unknown_rate_pct": 17.667,
   "hmm": {
-    "overall_accuracy": 79.683,
-    "known_accuracy": 89.789,
-    "unknown_accuracy": 32.586,
-    "macro_f1": 53.785,
-    "weighted_f1": 79.358
+    "overall_accuracy": 85.605,
+    "known_accuracy": 89.812,
+    "unknown_accuracy": 65.999,
+    "macro_f1": 56.127,
+    "weighted_f1": 85.169
   },
   "mft_baseline": {
     "default_unk_tag": "N",
@@ -21,34 +21,34 @@
   },
   "top5_confusions": [
     {
-      "Gold Tag": "N",
+      "Gold Tag": "VP",
       "Predicted Tag": "NP",
-      "Count": 378,
-      "Share of Gold Tag (%)": 5.01
+      "Count": 180,
+      "Share of Gold Tag (%)": 11.74
     },
     {
       "Gold Tag": "VP",
-      "Predicted Tag": "NP",
-      "Count": 237,
-      "Share of Gold Tag (%)": 15.46
-    },
-    {
-      "Gold Tag": "NP",
-      "Predicted Tag": "N",
-      "Count": 234,
-      "Share of Gold Tag (%)": 6.72
+      "Predicted Tag": "VREL",
+      "Count": 154,
+      "Share of Gold Tag (%)": 10.05
     },
     {
       "Gold Tag": "NP",
       "Predicted Tag": "VP",
-      "Count": 205,
-      "Share of Gold Tag (%)": 5.89
+      "Count": 139,
+      "Share of Gold Tag (%)": 3.99
     },
     {
-      "Gold Tag": "VP",
+      "Gold Tag": "NC",
       "Predicted Tag": "N",
-      "Count": 156,
-      "Share of Gold Tag (%)": 10.18
+      "Count": 117,
+      "Share of Gold Tag (%)": 24.68
+    },
+    {
+      "Gold Tag": "ADJP",
+      "Predicted Tag": "NP",
+      "Count": 114,
+      "Share of Gold Tag (%)": 47.3
     }
   ]
 }

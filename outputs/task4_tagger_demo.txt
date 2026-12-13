@@ -12,7 +12,7 @@ Word                     Tag        Vocab Status
 ተወያዩ                     V          KNOWN
 ።                        PUNC       KNOWN
 ------------------------------------------------
-Log-space Viterbi score: -63.4992
+Log-space Viterbi score: -63.5004
 
 Sentence 2: በአዲስ አበባ ዩኒቨርሲቲ የሰው ሰራሽ አስተውሎት ስልጠና ተሰጠ ።
 Word                     Tag        Vocab Status
@@ -22,12 +22,12 @@ Word                     Tag        Vocab Status
 ዩኒቨርሲቲ                   N          KNOWN
 የሰው                      NP         KNOWN
 ሰራሽ                      N          KNOWN
-አስተውሎት                   NP         <UNK>
+አስተውሎት                   N          <UNK>
 ስልጠና                     N          KNOWN
 ተሰጠ                      V          KNOWN
 ።                        PUNC       KNOWN
 ------------------------------------------------
-Log-space Viterbi score: -66.1256
+Log-space Viterbi score: -71.6298
 
 Sentence 3: ኢትዮጵያ በቡና ምርት ከአለም ታዋቂ ሀገራት አንዷ ናት ።
 Word                     Tag        Vocab Status
@@ -39,25 +39,25 @@ Word                     Tag        Vocab Status
 ታዋቂ                      ADJ        KNOWN
 ሀገራት                     N          <UNK>
 አንዷ                      NUMCR      KNOWN
-ናት                       V          <UNK>
+ናት                       N          <UNK>
 ።                        PUNC       KNOWN
 ------------------------------------------------
-Log-space Viterbi score: -58.1233
+Log-space Viterbi score: -66.4629
 
 Sentence 4: አርሶ አደሮቹ ዘመናዊ የመስኖ ግብርና ዘዴዎችን እየተጠቀሙ ነው ።
 Word                     Tag        Vocab Status
 ------------------------------------------------
 አርሶ                      N          KNOWN
-አደሮቹ                     VP         <UNK>
+አደሮቹ                     N          <UNK>
 ዘመናዊ                     ADJ        KNOWN
 የመስኖ                     NP         KNOWN
 ግብርና                     N          KNOWN
 ዘዴዎችን                    N          KNOWN
-እየተጠቀሙ                   VP         <UNK>
+እየተጠቀሙ                   V          <UNK>
 ነው                       AUX        KNOWN
 ።                        PUNC       KNOWN
 ------------------------------------------------
-Log-space Viterbi score: -58.5269
+Log-space Viterbi score: -64.1420
 
 Sentence 5: ወጣቶች በዲጂታል ኢኮኖሚና በስራ ፈጠራ ዘርፍ ተሰማርተዋል ።
 Word                     Tag        Vocab Status
@@ -71,4 +71,4 @@ Word                     Tag        Vocab Status
 ተሰማርተዋል                  V          KNOWN
 ።                        PUNC       KNOWN
 ------------------------------------------------
-Log-space Viterbi score: -53.4207
+Log-space Viterbi score: -59.8397

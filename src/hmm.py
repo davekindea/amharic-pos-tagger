@@ -16,6 +16,7 @@ import seaborn as sns
 from sklearn.metrics import f1_score
 
 from src.preprocess import load_sentence_jsonl
+from src.unk_classes import UnkMapper
 from src.viterbi import viterbi_decode
 
 
@@ -37,6 +38,22 @@ class HMMModel:
     log_pi: np.ndarray
     log_A: np.ndarray
     log_B: np.ndarray
+    unk_mapper: UnkMapper | None = None
+
+    def encode_words(self, words: list[str]) -> tuple[list[str], list[bool]]:
+        """Map raw words to known vocabulary (with homophone folding) or <UNK> class tokens."""
+        mapped: list[str] = []
+        is_unk: list[bool] = []
+        for w in words:
+            norm_w = self.unk_mapper.normalize(w) if self.unk_mapper else w
+            if norm_w in self.word_to_idx and not norm_w.startswith("<U"):
+                mapped.append(norm_w)
+                is_unk.append(False)
+            else:
+                unk_tok = self.unk_mapper.map_unk(w) if self.unk_mapper else UNK_TOKEN
+                mapped.append(unk_tok if unk_tok in self.word_to_idx else UNK_TOKEN)
+                is_unk.append(True)
+        return mapped, is_unk
 
     def save(self, model_dir: str | Path = "models") -> None:
         model_dir = Path(model_dir)
@@ -57,6 +74,14 @@ class HMMModel:
             "unk_idx": self.unk_idx,
             "alpha": self.alpha,
             "unk_threshold_k": self.unk_threshold_k,
+            "unk_mapper": {
+                "prefixes": self.unk_mapper.prefixes,
+                "suffixes": self.unk_mapper.suffixes,
+                "use_punc_num_latin": self.unk_mapper.use_punc_num_latin,
+                "use_prefixes": self.unk_mapper.use_prefixes,
+                "use_suffixes": self.unk_mapper.use_suffixes,
+                "use_homophone_folding": self.unk_mapper.use_homophone_folding,
+            } if self.unk_mapper else None,
         }
         with open(model_dir / "hmm_meta.json", "w", encoding="utf-8") as f:
             json.dump(meta, f, ensure_ascii=False, indent=2)
@@ -69,6 +94,8 @@ class HMMModel:
         arrays = np.load(model_dir / "hmm_params.npz")
         tags = meta["tags"]
         vocab = meta["vocab"]
+        um_meta = meta.get("unk_mapper")
+        unk_mapper = UnkMapper(**um_meta) if um_meta else None
         return cls(
             tags=tags,
             tag_to_idx={t: i for i, t in enumerate(tags)},
@@ -83,6 +110,7 @@ class HMMModel:
             log_pi=arrays["log_pi"],
             log_A=arrays["log_A"],
             log_B=arrays["log_B"],
+            unk_mapper=unk_mapper,
         )
 
 
@@ -90,40 +118,50 @@ def estimate_hmm(
     train_sentences: list[tuple[list[str], list[str]]],
     alpha: float,
     unk_threshold_k: int,
+    unk_mapper: UnkMapper | None = None,
 ) -> HMMModel:
     """Estimate smoothed pi, A, and B via MLE + add-alpha smoothing on training sentences."""
     if not train_sentences:
         raise ValueError("Training set is empty.")
 
-    # Raw word and tag counts over training set only
+    if unk_mapper is None:
+        train_words = [w for words, _ in train_sentences for w in words]
+        unk_mapper = UnkMapper.fit(train_words)
+
+    # Raw word and tag counts over training set only (with homophone normalisation)
     raw_word_counts: collections.Counter[str] = collections.Counter()
     tag_set: set[str] = set()
     for words, tags in train_sentences:
-        raw_word_counts.update(words)
+        raw_word_counts.update(unk_mapper.normalize(w) for w in words)
         tag_set.update(tags)
 
     tags_list = sorted(tag_set)
     tag_to_idx = {t: i for i, t in enumerate(tags_list)}
     num_tags = len(tags_list)
 
-    # Known vocabulary V: training words with frequency > k
-    vocab = sorted(w for w, c in raw_word_counts.items() if c > unk_threshold_k)
+    # Known vocabulary V: training words with frequency > k, plus <UNK> class tokens
+    known_words = sorted(w for w, c in raw_word_counts.items() if c > unk_threshold_k)
+    unk_class_tokens = unk_mapper.all_unk_tokens()
+    vocab = known_words + [t for t in unk_class_tokens if t not in set(known_words)]
     word_to_idx = {w: i for i, w in enumerate(vocab)}
     vocab_size = len(vocab)
-    unk_idx = vocab_size  # reserve column |V| for <UNK>
+    unk_idx = word_to_idx[UNK_TOKEN]
 
     # Raw count arrays
     init_counts = np.zeros(num_tags, dtype=np.float64)
     trans_counts = np.zeros((num_tags, num_tags), dtype=np.float64)
-    emit_counts = np.zeros((num_tags, vocab_size + 1), dtype=np.float64)
+    emit_counts = np.zeros((num_tags, vocab_size), dtype=np.float64)
 
+    known_set = set(known_words)
     for words, tags in train_sentences:
         t0_idx = tag_to_idx[tags[0]]
         init_counts[t0_idx] += 1.0
 
         for i, (w, t) in enumerate(zip(words, tags)):
             ti = tag_to_idx[t]
-            wi = word_to_idx.get(w, unk_idx)
+            nw = unk_mapper.normalize(w)
+            mapped_w = nw if nw in known_set else unk_mapper.map_unk(w)
+            wi = word_to_idx.get(mapped_w, unk_idx)
             emit_counts[ti, wi] += 1.0
             if i > 0:
                 prev_ti = tag_to_idx[tags[i - 1]]
@@ -138,9 +176,9 @@ def estimate_hmm(
     trans_row_totals = trans_counts.sum(axis=1, keepdims=True)
     A = (trans_counts + alpha) / (trans_row_totals + alpha * num_tags)
 
-    # C. Emission probabilities with add-alpha smoothing (+1 for <UNK>)
+    # C. Emission probabilities with add-alpha smoothing
     tag_totals = emit_counts.sum(axis=1, keepdims=True)
-    B = (emit_counts + alpha) / (tag_totals + alpha * (vocab_size + 1))
+    B = (emit_counts + alpha) / (tag_totals + alpha * vocab_size)
 
     return HMMModel(
         tags=tags_list,
@@ -156,6 +194,7 @@ def estimate_hmm(
         log_pi=np.log(pi),
         log_A=np.log(A),
         log_B=np.log(B),
+        unk_mapper=unk_mapper,
     )
 
 
@@ -172,8 +211,9 @@ def evaluate_model_on_sentences(
     unk_total = 0
 
     for words, gold_tags in sentences:
-        pred_tags, _, is_unk = viterbi_decode(
-            words,
+        mapped_words, is_unk = model.encode_words(words)
+        pred_tags, _, _ = viterbi_decode(
+            mapped_words,
             model.tags,
             model.word_to_idx,
             model.unk_idx,

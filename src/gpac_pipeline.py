@@ -133,8 +133,9 @@ def run_gpac_application(
             sid = rec["sentence_id"]
             tokens = rec["tokens"]
             dom = rec["domain_slice"]
-            preds, log_prob, is_unk = viterbi_decode(
-                tokens,
+            mapped_tokens, is_unk = model.encode_words(tokens)
+            preds, log_prob, _ = viterbi_decode(
+                mapped_tokens,
                 model.tags,
                 model.word_to_idx,
                 model.unk_idx,
@@ -221,8 +222,9 @@ def evaluate_manual_gpac(
     for rec in records:
         words = rec["words"]
         gold = rec["gold_tags"]
-        preds, _, is_unk = viterbi_decode(
-            words,
+        mapped_words, is_unk = model.encode_words(words)
+        preds, _, _ = viterbi_decode(
+            mapped_words,
             model.tags,
             model.word_to_idx,
             model.unk_idx,

@@ -1,0 +1,37 @@
+[
+  {
+    "Configuration": "1. Baseline (<UNK> only)",
+    "Val Accuracy (%)": 79.432,
+    "Val Known Acc (%)": 90.368,
+    "Val UNK Acc (%)": 30.372,
+    "Val Macro F1 (%)": 51.777
+  },
+  {
+    "Configuration": "2. + Punct / Num / Latin",
+    "Val Accuracy (%)": 80.085,
+    "Val Known Acc (%)": 90.355,
+    "Val UNK Acc (%)": 34.011,
+    "Val Macro F1 (%)": 52.221
+  },
+  {
+    "Configuration": "3. + Suffixes (top 60)",
+    "Val Accuracy (%)": 82.284,
+    "Val Known Acc (%)": 90.278,
+    "Val UNK Acc (%)": 46.418,
+    "Val Macro F1 (%)": 53.327
+  },
+  {
+    "Configuration": "4. + Prefixes (top 120)",
+    "Val Accuracy (%)": 85.647,
+    "Val Known Acc (%)": 90.317,
+    "Val UNK Acc (%)": 64.699,
+    "Val Macro F1 (%)": 53.875
+  },
+  {
+    "Configuration": "5. + Homophone folding (full)",
+    "Val Accuracy (%)": 85.647,
+    "Val Known Acc (%)": 90.317,
+    "Val UNK Acc (%)": 64.699,
+    "Val Macro F1 (%)": 53.875
+  }
+]

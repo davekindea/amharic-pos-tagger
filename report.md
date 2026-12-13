@@ -154,16 +154,24 @@ Using the validation set (769 sentences, 19,146 tokens) exclusively, we evaluate
 
 | $k$ | $\alpha$ | Vocab $|V|$ | Val Overall Acc | Val Known Acc | Val UNK Acc | Val Macro F1 |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1.0 | 12,283 | 76.381% | 86.817% | 29.570% | 42.283% |
-| 1 | 0.1 | 12,283 | 79.228% | 90.195% | 30.029% | 49.379% |
-| **1** | **0.01** | **12,283** | **79.432%** | **90.368%** | **30.372%** | **51.777%** |
-| 1 | 0.001 | 12,283 | 79.421% | 90.374% | 30.287% | 53.761% |
-| 2 | 1.0 | 7,976 | 75.802% | 88.488% | 30.002% | 42.718% |
-| 2 | 0.1 | 7,976 | 77.755% | 90.842% | 30.508% | 49.195% |
-| 2 | 0.01 | 7,976 | 77.854% | 90.896% | 30.773% | 50.694% |
-| 2 | 0.001 | 7,976 | 77.844% | 90.896% | 30.725% | 52.604% |
+| 1 | 1.0 | 12,467 | 82.263% | 86.657% | 62.550% | 44.095% |
+| 1 | 0.1 | 12,467 | 85.313% | 89.997% | 64.298% | 51.254% |
+| **1** | **0.01** | **12,467** | **85.647%** | **90.317%** | **64.699%** | **53.875%** |
+| 1 | 0.001 | 12,467 | 85.611% | 90.355% | 64.327% | 55.807% |
+| 2 | 1.0 | 8,160 | 82.811% | 88.281% | 63.063% | 44.989% |
+| 2 | 0.1 | 8,160 | 84.989% | 90.636% | 64.604% | 51.440% |
+| 2 | 0.01 | 8,160 | 85.146% | 90.822% | 64.652% | 53.505% |
+| 2 | 0.001 | 8,160 | 85.156% | 90.842% | 64.628% | 55.591% |
 
-We selected **$k = 1$** and **$\alpha = 0.01$** (highest validation accuracy: **79.432%**). Setting $k=1$ retains 4,307 frequency-2 word types in $V$ that would otherwise become `<UNK>`, boosting overall accuracy by $+1.58\%$ over $k=2$; setting $\alpha=0.01$ avoids over-smoothing rare tags and sparse emissions (improving $+3.05\%$ over $\alpha=1.0$).
+We selected **$k = 1$** and **$\alpha = 0.01$** (highest validation accuracy: **85.647%**).
+
+### 4.2b Unknown-Word Classes & Homophone Folding (`src/unk_classes.py`, `src/unk_ablation.py`)
+In the initial version, every unseen word mapped to a single generic `<UNK>` token (`79.432%` validation accuracy). Because Amharic prefixes (`በ-`, `የ-`, `ለ-`, `ከ-`) and suffixes (`-ና`, `-ም`, `-ዎች`) strongly signal POS tags, we added training-only unknown-word classes:
+- **Surface classes**: `<U_PUNC>` (punctuation/symbols such as `?`, `(`, `)`), `<U_NUM>` (digits/numerals), `<U_LATIN>` (ASCII letters).
+- **Affix classes**: top **120** prefixes (`<U_P...>`) and top **60** suffixes (`<U_S...>`) learned from training words.
+- **Homophone folding**: `ሐ/ኀ→ሀ`, `ሠ→ሰ`, `ዐ→አ`, `ፀ→ጸ` across Ethiopic orders.
+
+Validation ablation (`k=1, alpha=0.01`): `79.432%` (`<UNK>` only) → `80.085%` (`+Punct/Num/Latin`) → `82.284%` (`+Suffixes`) → **`85.647%`** (`+Prefixes`). Homophone folding adds `0.000%` on WIC (which already uses one spelling convention) and primarily benefits GPAC.
 
 ### 4.3 Log-Space Viterbi Decoding and Underflow Demonstration
 Our decoder in [src/viterbi.py](src/viterbi.py) separates the four stages cleanly:
@@ -244,9 +252,12 @@ Evaluated once on the held-out 107 WIC test articles (852 sentences; 21,209 toke
 | System | Overall Acc | Known Acc | Unknown Acc | Macro F1 | Weighted F1 |
 |---|---:|---:|---:|---:|---:|
 | Most-Frequent-Tag (MFT) Baseline (UNK $\to$ `N`) | 79.579% | **90.746%** | 27.542% | 52.718% | 78.650% |
-| **First-Order HMM + Viterbi (`alpha=0.01, k=1`)** | **79.683%** | 89.789% | **32.586%** | **53.785%** | **79.358%** |
+| Baseline HMM (`<UNK>` only, `alpha=0.01, k=1`) | 79.683% | 89.789% | 32.586% | 53.785% | 79.358% |
+| **Improved HMM (`<UNK>` classes + homophones)** | **85.605%** | 89.812% | **65.999%** | **56.127%** | **85.169%** |
 
-**Interpretation**: The HMM + Viterbi tagger barely outperforms the MFT baseline in overall accuracy (`79.683%` vs. `79.579%`, a `+0.104` percentage-point difference), and on **known words** the HMM actually scores **lower** (`89.789%` vs. `90.746%`, `-0.957` points) because smoothed first-order transition priors occasionally override a known word's dominant lexical tag. The overall gain comes almost entirely from **unknown words** (`32.586%` vs. `27.542%`, `+5.044` points), where MFT defaults blindly to `N` while Viterbi leverages surrounding transitions (e.g., `N -> V` before `።`, `PUNC -> NP` at clause start), plus a `+1.067` point gain in Macro F1 (`53.785%` vs. `52.718%`). On this 31-tag tagset, the first-order transition model therefore adds very little overall beyond lexical frequency.
+*(Honesty note: the baseline HMM was already scored on the WIC test set before the `<UNK>`-class extension was added; all `<UNK>`-class hyperparameters were selected on validation data only.)*
+
+**Interpretation**: In the baseline HMM, overall accuracy barely beat MFT (`79.683%` vs. `79.579%`, `+0.104%`), and on **known words** the HMM still scores **lower** (`89.812%` vs. `90.746%`, `-0.934%`). Adding morphological/surface `<UNK>` classes more than doubles unknown-word accuracy (**`32.586% → 65.999%`**), raising overall WIC test accuracy to **85.605%** (`+6.026%` over MFT).
 
 ### 5.2 Per-Tag Performance and Confusion Matrix
 From [outputs/wic_per_tag_metrics.csv](outputs/wic_per_tag_metrics.csv), high-frequency unambiguous categories perform strongly (`PUNC` F1 = `1.0000`, `PREP` F1 = `0.9051`, `N` F1 = `0.8800`, `V` F1 = `0.8444`, `NUMOR` F1 = `0.8400`, `NUMCR` F1 = `0.8286`), whereas low-support compound/clitic tags (`VPC` F1 = `0.1417`, `UNC` F1 = `0.1667`, `NUMPC` = `0.0000`, `PRONPC` = `0.0000`, `NUMC` = `0.0000`) suffer from data sparsity and high OOV rates (`P(<UNK>|VPC) = 0.5360`).
@@ -267,12 +278,12 @@ Top 5 most frequent off-diagonal confusions ([outputs/wic_top5_confusions.csv](o
 - **GPAC Selection & Segmentation**: `data/raw/GPAC.txt` (1.06 GB, excluded from Git; download via `python -c "import gdown; gdown.download(id='1jEOAORylTBAiNKes_JerD6gFF7cnLFyr', output='data/raw/GPAC.txt')"`) is stored as a continuous stream encoding Amharic full stops predominantly as double *Hulet Neteb* (`፡፡`) and `::`. We deterministically sampled 120 clean Amharic sentences (6–45 tokens, $\ge 70\%$ Ethiopic characters) from five file offsets (`0.0` sports/blog, `0.2` business/economy, `0.4` modern news, `0.6` religious narrative, `0.8` general prose), normalising `፡፡` and `::` to `።` before applying Task 1 `tokenize_text`.
 - **Application Output (`outputs/gpac_auto_tagged.tsv` / `.csv`)**:
   - **600 sentences, 10,046 tokens** tagged automatically.
-  - **Unknown token rate: 41.509%** (4,170 / 10,046 tokens) — more than double WIC's 17.67% OOV rate! By slice: `modern_news` (32.23%), `business_economy` (38.97%), `general_prose` (42.16%), `religious_narrative` (45.05%), and `blog_sports` (55.84%). Frequent OOV examples include punctuation absent from WIC (`?`: 39, `(`: 23, `)`: 22 — which become `<UNK>` and are misclassified as `N` or `VP`, inflating the OOV rate), loanwords (`ቢግ`, `ብራዘርስ`, `ኢንሹራንስ`), and homophone-variant core words (`ዓመት`, `መሠረት`, `ዓለም`, `መንግሥት`, `ሺሕ`).
+  - **Unknown token rate: 39.030%** (3,921 / 10,046 tokens, down from `41.509%` via homophone folding; `?`, `(`, `)` are now mapped to `<U_PUNC>` and tagged `PUNC`).
 - **Manual Evaluation Output (`data/processed/gpac_manual_eval_25.jsonl`, `outputs/gpac_manual_eval_results.json`)**:
-  - **25 sentences (324 tokens: 200 known, 124 unknown = 38.27% OOV)** — 5 per domain slice — were manually annotated with the 31-tag WIC tagset by the project group (`davekindea`).
+  - **25 sentences (324 tokens: 204 known, 120 unknown = 37.037% OOV)** — 5 per domain slice — were manually annotated with the 31-tag WIC tagset by the project group (`davekindea`).
   - **Annotator & Agreement Disclosure**: No independent second-annotator agreement check (e.g., Cohen's $\kappa$) was conducted. Furthermore, ambiguous tokens (`ሲሆን`, `በመሆኑ`, `ለማግኘት`, `ነው`, `ባለፈው`) were cross-checked against WIC training tag distributions to match WIC conventions; we openly note that this introduces potential bias toward the WIC-trained model's lexical preferences.
-  - **GPAC Manual Accuracy**: **70.679%** overall (**92.500%** on known tokens, **35.484%** on unknown tokens).
-  - **GPAC Macro F1**: **54.726%** across the **21 observed tags** in the 25-sentence sample (**37.073%** across all **31 WIC tags**).
+  - **GPAC Manual Accuracy**: **81.173%** overall (up from `70.679%`; **92.157%** on known tokens, **62.500%** on unknown tokens).
+  - **GPAC Macro F1**: **63.525%** across the **21 observed tags** in the 25-sentence sample (**43.033%** across all **31 WIC tags**).
 
 ### 5.4 Error Analysis (7 Causes) and Improvement Suggestions
 Real misclassifications extracted by [src/error_analysis.py](src/error_analysis.py) illustrate all seven error causes:

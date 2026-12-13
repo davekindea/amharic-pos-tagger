@@ -97,6 +97,7 @@ python presentation_demo.py --interactive
 
 | Benchmark / System | Overall Acc | Known Acc | Unknown Acc | Macro F1 | Weighted F1 |
 |---|---:|---:|---:|---:|---:|
-| WIC Test — Most-Frequent-Tag (MFT) Baseline | 79.579% | 90.746% | 27.542% | 52.718% | 78.650% |
-| WIC Test — First-Order HMM + Viterbi (`alpha=0.01, k=1`) | **79.683%** | 89.789% | **32.586%** | **53.785%** | **79.358%** |
-| GPAC Manual Eval (25 sentences, 324 tokens, 38.27% OOV) | 70.679% | 92.500% | 35.484% | 54.726% (21 obs) / 37.073% (all 31) | — |
+| WIC Test — Most-Frequent-Tag (MFT) Baseline | 79.579% | **90.746%** | 27.542% | 52.718% | 78.650% |
+| WIC Test — Baseline HMM (`<UNK>` only, `alpha=0.01, k=1`) | 79.683% | 89.789% | 32.586% | 53.785% | 79.358% |
+| **WIC Test — Improved HMM (`<UNK>` classes + homophones)** | **85.605%** | 89.812% | **65.999%** | **56.127%** | **85.169%** |
+| GPAC Manual Eval (25 sents, 324 tokens, 37.04% OOV) | **81.173%** | 92.157% | **62.500%** | 63.525% (21 obs) / 43.033% (all 31) | — |

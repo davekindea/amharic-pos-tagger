@@ -25,8 +25,9 @@ def tag_sentence(model: HMMModel, sentence: str) -> tuple[list[tuple[str, str, b
     tokens = tokenize_text(sentence)
     if not tokens:
         return [], 0.0
-    pred_tags, log_prob, is_unk = viterbi_decode(
-        tokens,
+    mapped_tokens, is_unk = model.encode_words(tokens)
+    pred_tags, log_prob, _ = viterbi_decode(
+        mapped_tokens,
         model.tags,
         model.word_to_idx,
         model.unk_idx,

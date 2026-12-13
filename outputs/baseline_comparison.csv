@@ -1,3 +1,3 @@
 System,Overall Accuracy (%),Known Accuracy (%),Unknown Accuracy (%),Macro F1 (%),Weighted F1 (%)
 Most-Frequent-Tag (MFT) Baseline,79.579,90.746,27.542,52.718,78.65
-First-Order HMM + Viterbi,79.683,89.789,32.586,53.785,79.358
+First-Order HMM + Viterbi,85.605,89.812,65.999,56.127,85.169

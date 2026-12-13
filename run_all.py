@@ -12,6 +12,7 @@ from src.tagger import run_demo
 from src.evaluate import run_evaluation
 from src.gpac_pipeline import evaluate_manual_gpac, run_gpac_application
 from src.error_analysis import run_error_analysis
+from src.unk_ablation import run_unk_ablation
 
 
 def main() -> None:
@@ -24,6 +25,7 @@ def main() -> None:
 
     print("\n=== Step 2: HMM Parameter Estimation & Validation Tuning ===")
     best_model, _ = tune_and_train()
+    run_unk_ablation()
 
     print("\n=== Step 3: Viterbi Worked Example & Underflow Demo ===")
     run_viterbi_deliverables()

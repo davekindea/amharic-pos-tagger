@@ -18,16 +18,16 @@
       "PUNC"
     ]
   ],
-  "worked_example_log_prob": -23.66907779401818,
+  "worked_example_log_prob": -23.669703530727272,
   "underflow_demo": {
     "sentence_length": 213,
     "sentence_preview": "አቶ ሃይሌ አሰግዴ - የመሰረተ ልማት ሚኒስትር ዴኤታ አቶ ፊሊጶስ ወልደማርያም - ... - የገቢዎች ምክትል ሚኒስትር ናቸው ።",
     "raw_float64_product": 0.0,
-    "log_space_score": -1567.8899697154081,
-    "log_sum_verification": -1567.8899697154095,
+    "log_space_score": -1621.8289194868262,
+    "log_sum_verification": -1621.8289194868228,
     "longest_test_sentence_length": 56,
-    "longest_test_raw_float64_product": 4.503539102566113e-176,
-    "longest_test_log_space_score": -403.75011281204223
+    "longest_test_raw_float64_product": 1.4195959441203196e-185,
+    "longest_test_log_space_score": -425.62786991917056
   },
   "sample_sentences": [
     {
@@ -64,7 +64,7 @@
           "is_unk": false
         }
       ],
-      "log_prob": -38.49224777004451
+      "log_prob": -42.365327618458366
     },
     {
       "text": "ተማሪዎች በዩኒቨርሲቲው ውስጥ አዲስ የምርምር ስራ ጀመሩ ።",
@@ -110,7 +110,7 @@
           "is_unk": false
         }
       ],
-      "log_prob": -55.093167795083254
+      "log_prob": -55.09436796054148
     },
     {
       "text": "በኳንተም ኮምፒውቲንግ ቴክኖሎጂ አዳዲስ ግኝቶች ተመዝግበዋል ።",
@@ -151,7 +151,7 @@
           "is_unk": false
         }
       ],
-      "log_prob": -43.74788002441336
+      "log_prob": -49.88675513953092
     }
   ]
 }

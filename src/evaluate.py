@@ -65,8 +65,9 @@ def run_evaluation(
     unk_total = 0
 
     for sid, (words, gold_tags) in enumerate(test_sents, start=1):
-        pred_tags, log_prob, is_unk = viterbi_decode(
-            words,
+        mapped_words, is_unk = model.encode_words(words)
+        pred_tags, log_prob, _ = viterbi_decode(
+            mapped_words,
             model.tags,
             model.word_to_idx,
             model.unk_idx,
