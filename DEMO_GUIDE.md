@@ -15,8 +15,8 @@
      `በኳንተም ኮምፒውቲንግ 2026 አዳዲስ ግኝቶች ተመዝግበዋል ?`
    - Show how `<UNK>` maps to **`<U_Pበ>`**, **`<U_NUM>`**, and **`<U_PUNC>`** instead of a single generic `<UNK>`.
 3. **Worked Viterbi Trace & Underflow — Tab 2 (1.5 min)**:
-   - Show `"አዲስ ፕሮጀክት ተጀመረ ።"` → `ADJ → N → V → PUNC` (`log P = -23.6691`).
-   - Point out the float64 underflow box: `213` tokens → raw product `0.0` vs. log-space `-1621.83`.
+   - Show `"አዲስ ፕሮጀክት ተጀመረ ።"` → `ADJ → N → V → PUNC` (`log P = -23.6697`).
+   - Point out the float64 underflow box: `213` tokens → raw product `0.0` vs. log-space `-1631.94`.
 4. **Evaluation & GPAC — Tabs 4 & 5 (1.5 min)**:
    - Show the jump from baseline HMM (`79.68%` WIC / `70.68%` GPAC) to `<UNK>` classes (`85.61%` WIC / `81.17%` GPAC).
 

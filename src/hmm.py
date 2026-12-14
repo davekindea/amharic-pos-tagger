@@ -27,9 +27,9 @@ UNK_TOKEN = "<UNK>"
 class HMMModel:
     tags: list[str]
     tag_to_idx: dict[str, int]
-    vocab: list[str]            # Known words (excluding <UNK>)
-    word_to_idx: dict[str, int] # Known words only -> index in [0, |V|-1]
-    unk_idx: int                # Index |V| in emission matrix columns
+    vocab: list[str]            # Emission symbols: known words [0..unk_idx-1] + <UNK> classes [unk_idx..]
+    word_to_idx: dict[str, int] # Emission symbol -> column index in B
+    unk_idx: int                # Index |V| (start of <UNK> columns) in emission matrix B
     alpha: float
     unk_threshold_k: int
     pi: np.ndarray              # shape (|T|,)
@@ -46,7 +46,7 @@ class HMMModel:
         is_unk: list[bool] = []
         for w in words:
             norm_w = self.unk_mapper.normalize(w) if self.unk_mapper else w
-            if norm_w in self.word_to_idx and not norm_w.startswith("<U"):
+            if norm_w in self.word_to_idx and self.word_to_idx[norm_w] < self.unk_idx:
                 mapped.append(norm_w)
                 is_unk.append(False)
             else:
@@ -300,7 +300,7 @@ def export_hmm_deliverables(
     plt.close(fig)
 
     # 4. Top words per tag from B
-    all_words_with_unk = model.vocab + [UNK_TOKEN]
+    all_words_with_unk = model.vocab
     with open(outputs_dir / "emission_top_words.csv", "w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["Tag", "Top 1", "Top 2", "Top 3", "Top 4", "Top 5", "P(<UNK>|t)"])
@@ -349,7 +349,8 @@ def tune_and_train(
             row = {
                 "unk_k": k,
                 "alpha": alpha,
-                "vocab_size_V": len(candidate.vocab),
+                "vocab_size_V": candidate.unk_idx,
+                "emission_cols": len(candidate.vocab),
                 "val_accuracy_pct": round(100.0 * metrics["accuracy"], 3),
                 "val_known_acc_pct": round(100.0 * metrics["known_accuracy"], 3),
                 "val_unk_acc_pct": round(100.0 * metrics["unk_accuracy"], 3),
@@ -358,7 +359,7 @@ def tune_and_train(
             }
             tuning_rows.append(row)
             print(
-                f"k={k}, alpha={alpha:<5} | |V|={len(candidate.vocab)} | "
+                f"k={k}, alpha={alpha:<5} | |V|={candidate.unk_idx} (cols={len(candidate.vocab)}) | "
                 f"Val Acc={row['val_accuracy_pct']:.3f}% "
                 f"(Known={row['val_known_acc_pct']:.3f}%, UNK={row['val_unk_acc_pct']:.3f}%) | "
                 f"Macro F1={row['val_macro_f1_pct']:.3f}%"

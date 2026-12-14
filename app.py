@@ -99,7 +99,7 @@ def main() -> None:
     c2.metric(
         "Tuned HMM Hyperparameters",
         f"α = {model.alpha}, k = {model.unk_threshold_k}",
-        f"|V| = {len(model.vocab):,} known words",
+        f"|V| = {model.unk_idx:,} known (+{len(model.vocab) - model.unk_idx} UNK classes)",
     )
     c3.metric(
         "WIC Test Accuracy (HMM)",

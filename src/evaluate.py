@@ -21,7 +21,7 @@ from src.viterbi import viterbi_decode
 
 def train_mft_baseline(
     train_sentences: list[tuple[list[str], list[str]]],
-    vocab_set: set[str],
+    model: HMMModel,
 ) -> tuple[dict[str, str], str]:
     """Build Most-Frequent-Tag baseline: each known word gets its most frequent training tag;
     unknown words get the most frequent training tag overall.
@@ -30,10 +30,11 @@ def train_mft_baseline(
     overall_tag_counts: collections.Counter[str] = collections.Counter()
 
     for words, tags in train_sentences:
-        for w, t in zip(words, tags):
+        mapped_words, is_unk = model.encode_words(words)
+        for mw, unk, t in zip(mapped_words, is_unk, tags):
             overall_tag_counts[t] += 1
-            if w in vocab_set:
-                word_tag_counts[w][t] += 1
+            if not unk:
+                word_tag_counts[mw][t] += 1
 
     most_freq_overall = overall_tag_counts.most_common(1)[0][0]
     mft_map = {w: cnts.most_common(1)[0][0] for w, cnts in word_tag_counts.items()}
@@ -197,15 +198,16 @@ def run_evaluation(
         writer.writerows(top5_confusions)
 
     # 2. Most-Frequent-Tag (MFT) Baseline
-    mft_map, mft_default = train_mft_baseline(train_sents, set(model.vocab))
+    mft_map, mft_default = train_mft_baseline(train_sents, model)
     pred_mft: list[str] = []
     mft_known_correct = 0
     mft_unk_correct = 0
 
     for words, gold_tags in test_sents:
-        for w, g in zip(words, gold_tags):
-            if w in model.word_to_idx:
-                p = mft_map[w]
+        mapped_words, is_unk = model.encode_words(words)
+        for mw, unk, g in zip(mapped_words, is_unk, gold_tags):
+            if not unk:
+                p = mft_map[mw]
                 if p == g:
                     mft_known_correct += 1
             else:

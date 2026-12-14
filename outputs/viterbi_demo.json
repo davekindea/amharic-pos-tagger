@@ -23,11 +23,11 @@
     "sentence_length": 213,
     "sentence_preview": "አቶ ሃይሌ አሰግዴ - የመሰረተ ልማት ሚኒስትር ዴኤታ አቶ ፊሊጶስ ወልደማርያም - ... - የገቢዎች ምክትል ሚኒስትር ናቸው ።",
     "raw_float64_product": 0.0,
-    "log_space_score": -1621.8289194868262,
-    "log_sum_verification": -1621.8289194868228,
+    "log_space_score": -1631.9412064785513,
+    "log_sum_verification": -1631.941206478548,
     "longest_test_sentence_length": 56,
-    "longest_test_raw_float64_product": 1.4195959441203196e-185,
-    "longest_test_log_space_score": -425.62786991917056
+    "longest_test_raw_float64_product": 7.926629115857199e-189,
+    "longest_test_log_space_score": -433.11835471056776
   },
   "sample_sentences": [
     {

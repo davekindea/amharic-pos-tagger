@@ -55,7 +55,7 @@ def run_viterbi_deliverables(
 
     lines.append("--- Initialisation V_1(t) = log pi(t) + log B(t, w_1) ---")
     w0_idx = model.word_to_idx.get(worked_sentence[0], model.unk_idx)
-    for idx in model.tags and range(len(model.tags)):
+    for idx in range(len(model.tags)):
         t = model.tags[idx]
         lines.append(
             f"  {t:8s} | pi={model.pi[idx]:.6f} (log={model.log_pi[idx]:9.4f}) "
@@ -137,8 +137,11 @@ def run_viterbi_deliverables(
     long_sent = max((w for w, _ in all_sents), key=len)
     longest_test_sent = max((w for w, _ in test_sents), key=len)
 
+    mapped_long, _ = model.encode_words(long_sent)
+    mapped_longest_test, _ = model.encode_words(longest_test_sent)
+
     long_pred, long_log_prob, _ = viterbi_decode(
-        long_sent,
+        mapped_long,
         model.tags,
         model.word_to_idx,
         model.unk_idx,
@@ -147,7 +150,7 @@ def run_viterbi_deliverables(
         model.log_B,
     )
     raw_prod, log_sum_check = compute_raw_probability_product(
-        long_sent,
+        mapped_long,
         long_pred,
         model.tag_to_idx,
         model.word_to_idx,
@@ -157,7 +160,7 @@ def run_viterbi_deliverables(
         model.B,
     )
     test_pred, test_log_prob, _ = viterbi_decode(
-        longest_test_sent,
+        mapped_longest_test,
         model.tags,
         model.word_to_idx,
         model.unk_idx,
@@ -166,7 +169,7 @@ def run_viterbi_deliverables(
         model.log_B,
     )
     test_raw_prod, _ = compute_raw_probability_product(
-        longest_test_sent,
+        mapped_longest_test,
         test_pred,
         model.tag_to_idx,
         model.word_to_idx,

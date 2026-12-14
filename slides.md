@@ -36,17 +36,17 @@ author: davekindea
 
 ## 3. HMM Parameter Tuning (Validation)
 - Grid search over $k \in \{1, 2\}$ and $\alpha \in \{1.0, 0.1, 0.01, 0.001\}$
-- Best on validation: **$k = 1$, $\alpha = 0.01$** (`|V| = 12,283`, Val Acc = **79.432%**)
-- Heavy smoothing ($\alpha = 1.0$) drops accuracy to `76.381%` by stealing mass from rare lexical emissions
+- Best on validation: **$k = 1$, $\alpha = 0.01$** (`|V| = 12,283` known words, `12,467` emission cols, Val Acc = **85.647%**)
+- Heavy smoothing ($\alpha = 1.0$) drops accuracy to `82.263%` by stealing mass from rare lexical emissions
 
 ---
 
 ## 4. Worked Viterbi Example & Underflow
 - Sentence: `አዲስ ፕሮጀክት ተጀመረ ።`
-- Output: **`ADJ → N → V → PUNC`** (`log P = -23.6691`)
+- Output: **`ADJ → N → V → PUNC`** (`log P = -23.6697`)
 - **Underflow Demo** (213-token WIC sentence):
   - Raw `float64` product = **`0.0`**
-  - Log-space score = **`-1567.8900`**
+  - Log-space score = **`-1631.9412`**
 
 ---
 
@@ -70,8 +70,8 @@ author: davekindea
 ---
 
 ## 7. Per-Tag Performance & Top-5 Confusions (WIC Test)
-- **Best tags (F1)**: `PUNC` (`1.0000`), `PREP` (`0.9051`), `N` (`0.8800`), `V` (`0.8444`), `NUMOR` (`0.8400`)
-- **Worst tags (F1)**: `VPC` (`0.1417`), `UNC` (`0.1667`), `NUMPC`/`PRONPC`/`NUMC` (`0.0000` — sparse support)
+- **Best tags (F1)**: `PUNC` (`1.0000`), `N` (`0.9345`), `PREP` (`0.9042`), `NUMCR` (`0.8857`), `V` (`0.8689`)
+- **Worst tags (F1)**: `VPC` (`0.1562`), `UNC` (`0.1739`), `NUMPC`/`PRONPC`/`NUMC` (`0.0000` — sparse support)
 - **Top-5 Confusions**:
   1. `VP → NP` (`180`, `11.74%`)
   2. `VP → VREL` (`154`, `10.05%`)
